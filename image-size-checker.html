@@ -25,6 +25,7 @@
     <meta property="og:url" content="https://www.fitmypic.com/image-size-checker.html" />
     <meta property="og:image" content="https://www.fitmypic.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002"
@@ -34,7 +35,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-fit.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic Image Size Checker", "url": "https://www.fitmypic.com/image-size-checker.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser tool that reports the measured pixel dimensions, format, file size, aspect ratio, and metadata presence of any JPG, PNG, or WebP file. Local processing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Measured pixel dimensions and megapixels", "Format detection from file bytes", "Bytes-per-pixel efficiency", "EXIF presence check", "Local browser processing"], "dateModified": "2026-11-07"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic Image Size Checker", "url": "https://www.fitmypic.com/image-size-checker.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser tool that reports the measured pixel dimensions, format, file size, aspect ratio, and metadata presence of any JPG, PNG, or WebP file. Local processing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Measured pixel dimensions and megapixels", "Format detection from file bytes", "Bytes-per-pixel efficiency", "EXIF presence check", "Local browser processing"], "dateModified": "2026-12-08"}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fitmypic.com/"},{"@type":"ListItem","position":2,"name":"Image Size Checker","item":"https://www.fitmypic.com/image-size-checker.html"}]}
@@ -99,6 +100,11 @@
           <article><span class="evidence-number">03</span><h3>Bytes per pixel is the honest size score</h3><p>A 2 MB photo is not "big" in itself. Divided by its pixels, 2 MB across 12 megapixels is 1.39 bytes per pixel — a modest spend. The same 2 MB across 0.3 megapixels would mean an unusually heavy file worth investigating before you upload it anywhere.</p></article>
         </div>
         <p>Every value in the report above is measured the same way our <a href="./image-output-testing.html">output testing method</a> measures conversions: from the file bytes themselves, in your browser. When a form or platform quotes limits — "at least 600 × 750", "under 2 MB" — check the file here first, then adjust it with the compressor and confirm the result here before you submit.</p>
+        <h3>Reference points from our benchmark corpus</h3>
+        <p>Bytes per pixel only means something against content. These are measured values from our six-image corpus (October 2026), useful as anchors when judging your own file:</p>
+        <div class="table-scroll"><table class="data"><thead><tr><th>Image</th><th>Pixels</th><th>Encoding</th><th>Bytes/px</th></tr></thead><tbody><tr><td>Photo</td><td>1920×1000</td><td>PNG</td><td>0.58</td></tr><tr><td>Photo</td><td>1920×1000</td><td>JPG q85</td><td>0.14</td></tr><tr><td>Photo</td><td>1920×1000</td><td>WebP q80</td><td>0.03</td></tr><tr><td>Screenshot</td><td>1280×800</td><td>PNG</td><td>1.13</td></tr><tr><td>Screenshot</td><td>1280×800</td><td>JPG q85</td><td>0.20</td></tr><tr><td>Logo with alpha</td><td>1024×512</td><td>PNG</td><td>0.13</td></tr></tbody></table></div>
+        <p>Two readings matter most. A screenshot at 1.13 bytes per pixel as PNG is normal — text and flat colour compress unevenly — but the same screenshot as JPG still costs 0.20 while losing edge sharpness, which is why format choice precedes quality tweaks. And a photo above roughly 0.6 bytes per pixel is almost certainly stored losslessly or at an extreme quality setting: our photo at JPG q95 measured 0.50 bytes per pixel with no similarity gain over q85 at 0.14. If your file's number sits far from the anchor for its content type, the fix is a format or dimension change, not a small quality nudge — the <a href="./compress-image.html">compressor</a> and <a href="./image-resizer.html">resizer</a> apply both, and this checker verifies the result.</p>
+        <p>Aspect ratio is reported from decoded dimensions, so it is the ratio upload forms will see. A photo that "looks square" but measures 1024×1000 will be cropped or padded by any exact-square destination; the <a href="./resize-image-to-1024x1024.html">1024×1024 preset</a> makes that decision deliberately instead. Finally, the true-format reading settles the commonest rejection mystery: portals that check magic bytes reject renamed files whose extension lies, and no amount of re-uploading fixes that — converting does.</p>
       </section>
 
       <section class="checker-guide" aria-labelledby="faq-title">

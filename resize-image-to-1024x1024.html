@@ -22,13 +22,14 @@
     <link rel="canonical" href="https://www.fitmypic.com/resize-image-to-1024x1024.html" />
     <link rel="alternate" hreflang="en" href="https://www.fitmypic.com/resize-image-to-1024x1024.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.fitmypic.com/resize-image-to-1024x1024.html" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
     <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-fit.css" />
     <link rel="stylesheet" href="./task-tool.css" />
 <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "1024 x 1024 Image Resizer", "url": "https://www.fitmypic.com/resize-image-to-1024x1024.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Exact 1024 x 1024 output", "Square crop or fit-inside layout", "Measured output file size", "JPG, PNG, and WebP export", "Local browser processing"], "dateModified": "2026-10-08"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "1024 x 1024 Image Resizer", "url": "https://www.fitmypic.com/resize-image-to-1024x1024.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Exact 1024 x 1024 output", "Square crop or fit-inside layout", "Measured output file size", "JPG, PNG, and WebP export", "Local browser processing"], "dateModified": "2026-12-08"}
     </script>
       <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fitmypic.com/"},{"@type":"ListItem","position":2,"name":"Resize Image to 1024 x 1024 - Crop or Fit | FitMyPic","item":"https://www.fitmypic.com/resize-image-to-1024x1024.html"}]}
@@ -53,7 +54,7 @@
         <div>
           <p class="eyebrow">Exact square output</p>
           <h1 id="page-title">Resize an image to 1024 × 1024 pixels.</h1>
-      <p class="page-meta">Last reviewed: 8 October 2026</p>
+      <p class="page-meta">By the <a href="./about.html">FitMyPic Editorial Team</a> · Last reviewed: 8 December 2026</p>
           <p class="task-intro-copy">Upload a photo, choose a square crop or fit it inside the canvas, then inspect the measured result before downloading. The preset is fixed to exactly 1024 by 1024 pixels.</p>
         </div>
         <dl class="task-summary">
@@ -129,6 +130,15 @@
           <section>
             <h2>Limits worth checking</h2>
             <p>Enlarging a source smaller than 1024 pixels cannot restore missing detail. A target KB value is approximate because image detail affects compression, and lossless PNG output cannot be forced to an exact file size by changing quality.</p>
+          </section>
+          <section>
+            <h2>Where 1024 × 1024 is actually required</h2>
+            <p>The square megapixel is a working size, not a display size. Profile and avatar systems store a 1024×1024 master and derive every smaller rendering from it, so uploading exactly 1024×1024 avoids a second, uncontrolled resampling by the platform. AI image tools standardised on 1024×1024 as their native canvas — generated images arrive at that size, and feeding them back as references or inpainting bases works best unresized. Marketplace listing previews, app-icon pipelines, and dataset preparation all use the same square. In each case the destination will show the image far smaller — an avatar at 96 px, a listing thumbnail at 300 px — which is why downscaling quality, not raw sharpness, decides how the result looks.</p>
+            <figure>
+              <img src="./assets/diagram-resize-methods.svg" width="760" height="240" alt="Diagram comparing downscaling methods and their measured similarity scores" />
+              <figcaption>Measured on a 2000→500 px reduction: nearest-neighbour SSIM 0.645, bilinear 0.969, bicubic 0.978, Lanczos 0.974. Progressive high-quality smoothing is what this tool applies.</figcaption>
+            </figure>
+            <p>Padding colour deserves one decision of its own. "Fit entire image" adds canvas where the source is not square, and the colour shows wherever the destination does not crop: white suits documents and product shots on light backgrounds, black suits dark UI avatars, and a sampled background colour suits anything in between. JPG output always has an opaque background, so the canvas colour is also the colour transparent source pixels are flattened onto — check logos and cutouts against the destination's background before downloading. For file size, a photographic 1024×1024 JPG at q85 lands near 150 KB by our corpus ratios (the 1920×1000 benchmark photo measured 270.2 KB at q85, 0.14 bytes per pixel); if a form caps uploads below that, the target-size field searches quality for you, and dropping to q75 cost only 0.004 SSIM in our measurements (0.888 vs 0.892).</p>
           </section>
           <section>
             <h2>1024 × 1024 image questions</h2>

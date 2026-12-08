@@ -28,6 +28,7 @@
     <meta name="twitter:title" content="Batch Image Compressor & Resizer — Free & Private | FitMyPic" />
     <meta name="twitter:description" content="Batch-compress or resize JPG, PNG, and WebP files locally in your browser and download everything as one ZIP. No upload, no account." />
     <meta name="twitter:image" content="https://www.fitmypic.com/og-image.png" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002"
@@ -37,7 +38,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-fit.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic Batch Compressor", "url": "https://www.fitmypic.com/batch-compress.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based batch compressor and resizer for JPG, PNG, and WebP files with ZIP download and fully local processing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Batch compression", "Batch resizing with ratio lock", "JPG, PNG, and WebP output", "ZIP download", "Sequential processing to protect device memory", "Local browser processing"], "dateModified": "2026-11-07"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic Batch Compressor", "url": "https://www.fitmypic.com/batch-compress.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based batch compressor and resizer for JPG, PNG, and WebP files with ZIP download and fully local processing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Batch compression", "Batch resizing with ratio lock", "JPG, PNG, and WebP output", "ZIP download", "Sequential processing to protect device memory", "Local browser processing"], "dateModified": "2026-12-08"}
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
     <script>
@@ -82,6 +83,7 @@
       <section class="batch-intro" aria-labelledby="batch-title">
         <p class="eyebrow">Batch tool</p>
         <h1 id="batch-title">Compress or resize a whole batch — privately, in your browser</h1>
+        <p class="page-meta">By the <a href="./about.html">FitMyPic Editorial Team</a> · Last reviewed: 8 December 2026</p>
         <p>Choose one folder's worth of JPG, PNG, or WebP files. Each image is processed one at a time so your device never runs out of memory, every result is measured, and the whole set downloads as a single ZIP. Nothing is uploaded.</p>
       </section>
 
@@ -130,6 +132,26 @@
       <section class="batch-intro" style="margin-top: 40px;" aria-labelledby="batch-how">
         <h2 id="batch-how">How the batch runs</h2>
         <p>Files are decoded, resized, and re-encoded strictly one at a time, and the same device-memory pixel limits as the single-image tool apply. Intermediate canvases are released after each file. Because output is re-encoded from pixels, exported files never contain EXIF metadata. ZIP archives are stored without extra compression — JPG, PNG, and WebP are already compressed.</p>
+        <figure>
+          <img src="./assets/diagram-batch-memory.svg" width="760" height="190" alt="Diagram showing batch processing decoding, encoding, and releasing one image at a time instead of holding all decoded images in memory" />
+          <figcaption>Sequential processing keeps peak memory at one decoded image, whatever the queue length.</figcaption>
+        </figure>
+      </section>
+
+      <section class="batch-intro" style="margin-top: 40px;" aria-labelledby="batch-limits">
+        <h2 id="batch-limits">Limits, measured settings, and what to expect</h2>
+        <p>Three limits shape every run, and all three come from the browser rather than from us. First, the pixel budget: on devices that report low memory, a source image may be at most 24 megapixels and the output at most 16 megapixels; on higher-memory devices those ceilings rise to 48 and 32 megapixels. A file above the ceiling is skipped with a stated reason instead of crashing the tab — the rest of the queue continues. Second, the dimension ceiling: no output edge exceeds 12,000 px, which matches what browsers will reliably encode to canvas. Third, the ZIP is assembled in memory, so extremely large batches (hundreds of full-size photos) are better split into groups of fifty or so.</p>
+        <p>For settings, our measured benchmark gives concrete anchors. On a 1920×1000 photo, JPG quality 75 produced 141.2 KB with SSIM 0.888, quality 85 produced 270.2 KB at 0.892, and quality 95 produced 952.8 KB — more than triple the bytes for no measurable similarity gain, and its PSNR (37.97) was actually below the q85 file's 38.85. The default 82% sits inside that efficient band. Screenshots behave differently: their PSNR stayed near 26.7 at every quality from 55 to 95, because text edges are the first thing JPEG discards; for a batch of screenshots or documents, PNG output is the honest choice even though it is larger. Chroma subsampling is on by default in browser JPEG encoders and is nearly free: in our test it cut the photo from 270.2 KB to 183.5 KB at identical PSNR, which is why the same photo compresses further here than in encoders that disable it.</p>
+        <p>Max width is the other lever, and it compounds with quality. Halving both edges quarters the pixel count before the encoder runs, so a batch of 4000 px phone photos capped at 1600 px wide typically lands at a tenth of its original weight at the default quality — measured per file in the results list, never estimated. Files that fail (corrupt data, unsupported colour profiles, over-budget pixels) are listed with their reason and excluded from the ZIP; a failed file never blocks the rest of the batch. Filenames are preserved with the new extension, and duplicates are numbered rather than overwritten.</p>
+        <p>Privacy follows from the architecture: decoding, encoding, and ZIP assembly all happen in this tab, and the page makes no upload requests. Closing the tab discards everything. EXIF data — including GPS coordinates and camera serial numbers — cannot survive re-encoding, so batch output is safe to share even when the originals were not. The one thing the batch tool deliberately does not do is per-file target sizes: when every file must fit under a specific kilobyte cap, process the exceptions individually with the <a href="./compress-image-to-50kb.html">target-size compressor</a>, which searches quality per image.</p>
+      </section>
+
+      <section class="batch-intro" style="margin-top: 40px;" aria-labelledby="batch-faq">
+        <h2 id="batch-faq">Batch questions</h2>
+        <details><summary>How many images can I process at once?</summary><p>There is no fixed count limit; the queue is bounded by memory. Fifty to a hundred typical photos is comfortable. Very large sets work better in groups, because the finished ZIP is held in memory until you download it.</p></details>
+        <details><summary>Why did one file get skipped?</summary><p>The results list states the reason per file: undecodable data, a source over the device pixel budget (24 MP on low-memory devices, 48 MP otherwise), or an output that would exceed the limits. Skipped files never stop the rest of the queue.</p></details>
+        <details><summary>Does batch output keep EXIF or location data?</summary><p>No. Every output is re-encoded from decoded pixels, so EXIF, GPS, and camera metadata are absent by construction — the same property the <a href="./image-metadata-viewer.html">metadata viewer</a> lets you verify on the result.</p></details>
+        <details><summary>Which settings should a photo batch use?</summary><p>JPG at the default 82% with a max width matched to the destination (1600 px for web use) is the measured sweet spot: our benchmark photo at q85 was 270.2 KB with SSIM 0.892, while q95 cost 952.8 KB for no similarity gain. Use PNG only for screenshots, documents, and transparency.</p></details>
       </section>
     </main>
 

@@ -1,6 +1,6 @@
 # AdSense operations checklist
 
-The repository now sets Consent Mode v2 defaults to `denied` before Google tags load. This is a safe default, not a replacement for a Google-certified consent management platform.
+The repository now sets Consent Mode v2 defaults to `denied` before Google tags load. This is a safe default, not a replacement for a Google-certified consent management platform. A placeholder comment marks the exact spot in every page head where the Funding Choices tag goes (search for "Funding Choices CMP"); the privacy policy already carries the EEA/UK/Switzerland rights section and the Google ad-technology provider list link.
 
 Before production rollout:
 

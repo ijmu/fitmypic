@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" font-family="system-ui,sans-serif">
+<rect width="760" height="220" fill="#ffffff"/>
+<text x="16" y="26" font-size="15" font-weight="700" fill="#1b1b1f">Why batch memory stays flat</text>
+<g font-size="12" fill="#1b1b1f">
+<text x="30" y="56" font-weight="700">All-at-once (what we avoid)</text>
+<rect x="30" y="66" width="300" height="26" fill="#fecaca" stroke="#dc2626"/>
+<rect x="30" y="96" width="300" height="26" fill="#fecaca" stroke="#dc2626"/>
+<rect x="30" y="126" width="300" height="26" fill="#fecaca" stroke="#dc2626"/>
+<text x="180" y="176" text-anchor="middle" font-size="11">Every canvas alive at once → memory spike, tab crash</text>
+
+<text x="420" y="56" font-weight="700">One at a time (this tool)</text>
+<rect x="420" y="66" width="300" height="26" fill="#bbf7d0" stroke="#059669"/>
+<rect x="420" y="96" width="300" height="26" fill="#e5e7eb" stroke="#9ca3af"/>
+<rect x="420" y="126" width="300" height="26" fill="#e5e7eb" stroke="#9ca3af"/>
+<text x="570" y="176" text-anchor="middle" font-size="11">Decode → encode → measure → release, then next file</text>
+</g>
+<text x="16" y="204" font-size="11" fill="#777">Peak memory is roughly one image plus its output, regardless of queue length.</text>
+</svg>

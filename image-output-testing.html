@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-fit.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "How FitMyPic Tests Image Output", "description": "See how FitMyPic checks image dimensions, format encoding, file size measurements, transparency, and target-size exports in the browser.", "url": "https://www.fitmypic.com/image-output-testing.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "publisher": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "dateModified": "2026-10-08", "datePublished": "2026-09-06"}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "How FitMyPic Tests Image Output", "description": "See how FitMyPic checks image dimensions, format encoding, file size measurements, transparency, and target-size exports in the browser.", "url": "https://www.fitmypic.com/image-output-testing.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "publisher": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "dateModified": "2026-12-08", "datePublished": "2026-09-06"}
     </script>
       <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fitmypic.com/"},{"@type":"ListItem","position":2,"name":"How FitMyPic Tests Image Output","item":"https://www.fitmypic.com/image-output-testing.html"}]}
@@ -38,6 +38,7 @@
       gtag("config", "G-XDE7CN1DH1");
     </script>
       <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
 </head>
   <body>
@@ -49,7 +50,7 @@
     <main class="page article-page">
       <p class="eyebrow">Testing notes</p>
       <h1>How FitMyPic Tests Image Output</h1>
-      <p class="page-meta">Last reviewed: 8 October 2026</p>
+      <p class="page-meta">By the <a href="./about.html">FitMyPic Editorial Team</a> · Last reviewed: 8 December 2026</p>
       <section>
         <h2>Why publish a test method?</h2>
         <p>An image tool should make results that can be checked, not just display a success message. FitMyPic reports dimensions and output size from the browser-generated file. This page explains what is checked before changes are published and what the numbers on the tool mean.</p>
@@ -86,6 +87,15 @@
           <li>Reset must restore original dimensions and the default quality value.</li>
           <li>Pasted images and files selected through the picker must follow the same processing path.</li>
         </ul>
+      </section>
+      <section>
+        <h2>Corpus and reproduction</h2>
+        <p>Quality and size claims across FitMyPic trace to a fixed six-image corpus — photo, screenshot, logo, flat art, product cutout, gradient — measured on 22 October 2026 with Pillow 11.0.0. Three studies are published as CSV alongside the guides: format sizes (each image as PNG, JPG q85, WebP q80), JPEG quality sweeps (q55–q95 with PSNR and SSIM per image, plus a chroma-subsampling comparison at q85), and downscale methods (2000→500 px with nearest, bilinear, bicubic, and Lanczos scored by SSIM). Anchor values used in tool defaults come from these rows: the photo's q75/q85/q95 sizes of 141.2/270.2/952.8 KB set the default quality band, and the subsampling result — 270.2 KB at 4:4:4 versus 183.5 KB at 4:2:0 with identical PSNR 38.85 — is why browser-default subsampling is left on.</p>
+        <figure>
+          <img src="./assets/chart-subsampling.svg" width="760" height="240" alt="Chart comparing JPEG sizes with and without chroma subsampling at quality 85" />
+          <figcaption>Chroma subsampling at q85: a third fewer bytes on the photo at identical PSNR; near-zero effect on the screenshot, whose cost is luminance detail.</figcaption>
+        </figure>
+        <p>To reproduce a row: take the corpus image named in the CSV, encode with the stated settings, and compare bytes and scores. Browser encoders differ slightly from Pillow's libjpeg-turbo path, so tool output may differ by a few percent from a CSV row at the same nominal quality — the guides say so where it matters, and the tools always report their own measured bytes rather than quoting the corpus. Corpus or script changes bump the review date on every affected guide.</p>
       </section>
       <section>
         <h2>Known limits</h2>

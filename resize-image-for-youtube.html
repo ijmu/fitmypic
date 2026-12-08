@@ -22,13 +22,14 @@
     <link rel="canonical" href="https://www.fitmypic.com/resize-image-for-youtube.html" />
     <link rel="alternate" hreflang="en" href="https://www.fitmypic.com/resize-image-for-youtube.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.fitmypic.com/resize-image-for-youtube.html" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
     <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-fit.css" />
     <link rel="stylesheet" href="./task-tool.css" />
 <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "YouTube Thumbnail Resizer", "url": "https://www.fitmypic.com/resize-image-for-youtube.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["1280 x 720 output", "16:9 crop or fit-inside layout", "Thumbnail safe-area preview", "Measured output file size", "Local browser processing"], "dateModified": "2026-10-08"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "YouTube Thumbnail Resizer", "url": "https://www.fitmypic.com/resize-image-for-youtube.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["1280 x 720 output", "16:9 crop or fit-inside layout", "Thumbnail safe-area preview", "Measured output file size", "Local browser processing"], "dateModified": "2026-12-08"}
     </script>
       <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fitmypic.com/"},{"@type":"ListItem","position":2,"name":"YouTube Thumbnail Resizer - 1280 x 720 | FitMyPic","item":"https://www.fitmypic.com/resize-image-for-youtube.html"}]}
@@ -53,7 +54,7 @@
         <div>
           <p class="eyebrow">YouTube thumbnail preset</p>
           <h1 id="page-title">Resize a YouTube thumbnail to 1280 × 720.</h1>
-      <p class="page-meta">Last reviewed: 8 October 2026</p>
+      <p class="page-meta">By the <a href="./about.html">FitMyPic Editorial Team</a> · Last reviewed: 8 December 2026</p>
           <p class="task-intro-copy">Create an exact 16:9 YouTube thumbnail, compare the source with the result, and inspect a safe-area guide before downloading. The guide is preview-only and is never added to the file.</p>
         </div>
         <dl class="task-summary">
@@ -130,6 +131,15 @@
           <section>
             <h2>Check the thumbnail at small size</h2>
             <p>A technically correct 1280 × 720 file can still be hard to understand on a phone. Use large text, clear contrast, one main subject, and enough empty space around important details.</p>
+          </section>
+          <section>
+            <h2>The 2 MB ceiling, and how to stay under it</h2>
+            <p>YouTube accepts custom thumbnails up to 2 MB, and at 1280×720 that ceiling is rarely the binding constraint — but a PNG export of a photographic thumbnail can reach it. In our benchmark corpus, a 1920×1000 photo measured 1,106.8 KB as PNG, 270.2 KB as JPG q85, and 54.5 KB as WebP q80; scaled to 921,600 pixels (1280×720), a photographic thumbnail as PNG lands near 550 KB, comfortably legal yet five times the JPG. The practical rule: export JPG unless the artwork has hard-edged text or flat vector shapes, where PNG's exact edges beat JPEG's ringing around letters. If a JPG export still exceeds 2 MB — busy photo, high quality — set a target size in the tool; the encoder searches quality downward and reports the measured bytes, and our measurements say the visible cost is small: the benchmark photo at q75 (141.2 KB) scored SSIM 0.888 against q85's 0.892.</p>
+            <figure>
+              <img src="./assets/diagram-resize-methods.svg" width="760" height="240" alt="Diagram comparing nearest-neighbour, bilinear, bicubic, and Lanczos downscaling quality" />
+              <figcaption>Downscaling method matters at thumbnail size: measured SSIM from 0.645 (nearest) to 0.978 (bicubic). This tool uses high-quality smoothing.</figcaption>
+            </figure>
+            <p>Downscaling quality decides whether small text survives. When a 4000 px-wide design is reduced to 1280, each output pixel averages roughly three source pixels; crude sampling aliases letterforms into mush, while area-averaging (bicubic/Lanczos class) keeps strokes intact. Our study C measured exactly this: reducing 2000 px to 500 px scored SSIM 0.645 with nearest-neighbour, 0.969 bilinear, 0.978 bicubic, 0.974 Lanczos. The gap between nearest and everything else is the difference between readable and not — which is why this tool downscales progressively with high-quality smoothing rather than in one crude step, and why exporting your design at exactly 1280×720 from the editor, when you can, beats any resizer.</p>
           </section>
           <section>
             <h2>YouTube thumbnail size questions</h2>

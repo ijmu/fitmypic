@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 198" role="img" font-family="system-ui,sans-serif">
+<rect width="760" height="198" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" font-weight="700" fill="#1b1b1f">Chroma subsampling at quality 85</text>
+<text x="16" y="46" font-size="12" fill="#555">4:2:0 cuts size by about a third with identical PSNR on both test images</text>
+<rect x="150" y="14" width="12" height="12" fill="#7c3aed"/><text x="166" y="24" font-size="12" fill="#333">4:4:4</text>
+<rect x="225.5" y="14" width="12" height="12" fill="#2563eb"/><text x="241.5" y="24" font-size="12" fill="#333">4:2:2</text>
+<rect x="301.0" y="14" width="12" height="12" fill="#10b981"/><text x="317.0" y="24" font-size="12" fill="#333">4:2:0</text>
+<text x="16" y="83" font-size="12.5" fill="#1b1b1f">screenshot</text>
+<rect x="150" y="64.0" width="490.0" height="8.0" fill="#7c3aed" rx="2"/>
+<text x="646.0" y="71.0" font-size="11" fill="#333">394.6 KB</text>
+<rect x="150" y="74.0" width="391.9" height="8.0" fill="#2563eb" rx="2"/>
+<text x="547.9" y="81.0" font-size="11" fill="#333">315.6 KB</text>
+<rect x="150" y="84.0" width="347.9" height="8.0" fill="#10b981" rx="2"/>
+<text x="503.9" y="91.0" font-size="11" fill="#333">280.2 KB</text>
+<text x="16" y="127" font-size="12.5" fill="#1b1b1f">photo</text>
+<rect x="150" y="108.0" width="335.5" height="8.0" fill="#7c3aed" rx="2"/>
+<text x="491.5" y="115.0" font-size="11" fill="#333">270.2 KB</text>
+<rect x="150" y="118.0" width="261.4" height="8.0" fill="#2563eb" rx="2"/>
+<text x="417.4" y="125.0" font-size="11" fill="#333">210.5 KB</text>
+<rect x="150" y="128.0" width="227.9" height="8.0" fill="#10b981" rx="2"/>
+<text x="383.9" y="135.0" font-size="11" fill="#333">183.5 KB</text>
+<text x="16" y="186" font-size="11" fill="#777">Source: on-site benchmark corpus, measured 22 October 2026 (assets/bench).</text>
+</svg>

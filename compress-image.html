@@ -19,6 +19,7 @@
     <meta property="og:image" content="https://www.fitmypic.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
     <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="./site.webmanifest" />
@@ -26,7 +27,7 @@
     <link rel="stylesheet" href="./identity-fit.css" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "How to compress an image without wrecking it", "description": "A compression workflow that starts with the destination, not the quality slider: dimensions first, then quality, then format, then verification.", "url": "https://www.fitmypic.com/compress-image.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-10-22", "author": {"@type": "Organization", "name": "FitMyPic Editorial", "url": "https://www.fitmypic.com/editorial-standards.html"}, "publisher": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "isPartOf": {"@type": "WebSite", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "How to compress an image without wrecking it", "description": "A compression workflow that starts with the destination, not the quality slider: dimensions first, then quality, then format, then verification.", "url": "https://www.fitmypic.com/compress-image.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "FitMyPic Editorial", "url": "https://www.fitmypic.com/editorial-standards.html"}, "publisher": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "isPartOf": {"@type": "WebSite", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}}
     </script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fitmypic.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.fitmypic.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Workflow", "item": "https://www.fitmypic.com/compress-image.html"}]}
@@ -39,7 +40,7 @@
       gtag("config", "G-XDE7CN1DH1");
     </script>
   </head>
-  <body>
+  <body data-ct-mode="compress">
     <header class="topbar">
       <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Tools</a><a href="./guides.html">Guides</a><a href="./jpeg-quality-benchmark.html">JPEG benchmark</a><a href="./about.html">About</a></nav>
@@ -55,9 +56,45 @@
           <div class="authorline">
             <span><strong>By FitMyPic Editorial</strong></span>
             <span>Published 2026-10-22</span>
-            <span>Last reviewed 2026-10-22</span>
+            <span>Last reviewed 2026-12-08</span>
             <span><a href="./editorial-standards.html">How we test</a></span>
           </div>
+          
+          <section class="tool-embed" aria-labelledby="ct-title">
+            <h2 id="ct-title">Compress an image now</h2>
+            <div class="ct-grid">
+              <div class="ct-controls">
+                <div id="ctDropzone" class="transparent-dropzone" tabindex="0" role="button" aria-label="Choose or drop an image">
+                  <input id="ctFile" type="file" accept="image/jpeg,image/png,image/webp" />
+                  <span class="upload-mark" aria-hidden="true">+</span>
+                  <strong>Choose an image</strong>
+                  <span>JPG, PNG, or WebP &middot; drop a file here</span>
+                </div>
+                <div id="ctSizeFields" class="ct-fields">
+                  <label>Width (px)<input id="ctWidth" type="number" min="1" max="12000" /></label>
+                  <label>Height (px)<input id="ctHeight" type="number" min="1" max="12000" /></label>
+                </div>
+                <div class="ct-fields">
+                  <label>Format<select id="ctFormat"><option value="image/jpeg" selected>JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label>
+                  <label>Target size (KB, optional)<input id="ctTarget" type="number" min="1" placeholder="e.g. 200" /></label>
+                </div>
+                <label>Quality<div class="range-line"><input id="ctQuality" type="range" min="5" max="100" value="85" /><output id="ctQualityValue">85</output></div></label>
+                <div class="transparent-actions">
+                  <button id="ctRun" type="button" disabled>Compress</button>
+                  <button id="ctDownload" type="button" disabled>Download result</button>
+                  <button id="ctReset" type="button">Start over</button>
+                </div>
+                <p id="ctStatus" class="transparent-status" role="status">Choose an image to begin. Everything runs in your browser; nothing is uploaded.</p>
+              </div>
+              <div class="ct-preview">
+                <img id="ctPreview" alt="Preview of the selected image" hidden />
+                <div class="transparent-metrics">
+                  <div><strong>Original</strong><span id="ctOriginalMetric">No image selected</span></div>
+                  <div><strong>Measured output</strong><span id="ctOutputMetric">Measured after processing</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
           <div class="prose">
 <div class="keyfacts"><h2>At a glance</h2><ul><li>Decide the destination first: pixel dimensions come from where the image will be shown, not from the file you happen to have.</li><li>Resize before you compress. Dropping quality to reach a size target blurs a full-size image instead of removing pixels nobody sees.</li><li>For photographs, quality 75-85 is the useful band; above 90 the file grows several times over for changes the eye cannot detect.</li><li>Never compress an already-compressed file twice. Export once from the largest original you have.</li></ul></div>
 <h2 id="start-with-the-destination-not-the-file">Start with the destination, not the file</h2>
@@ -68,6 +105,10 @@
 <p>Take a 4000 x 3000 phone photo that needs to fit a 2 MB limit. Keeping it at full size forces the encoder into a low quality band where blocking becomes visible on every edge. Downsampling to 1600 x 1200 first removes 84% of the pixel data, and the quality slider can then sit at a comfortable 80 with room to spare. Same subject, same screen size in practice, far better result.</p>
 <p>Crop before you resize when the aspect ratio has to change. Cropping first means every pixel you keep is a pixel you want; resizing first and cropping afterwards throws away work and can soften the crop edge.</p>
 <h2 id="then-set-quality-in-the-band-where-it-still-matters">Then set quality — in the band where it still matters</h2>
+<figure>
+<img src="./assets/chart-jpeg-quality.svg" width="760" height="330" alt="Chart of measured JPEG size and similarity across quality settings for a photo and a screenshot" />
+<figcaption>Measured on the benchmark corpus: photo bytes explode past q90 while SSIM flatlines; the screenshot's quality barely responds at any setting.</figcaption>
+</figure>
 <p>The quality slider controls how much detail the encoder is allowed to discard. Its relationship to file size is steeply non-linear, and it saturates earlier than most people assume. On a 1600 x 1200 photo-like test image, moving from quality 75 to 90 multiplied the file by 2.94 while the structural similarity score moved from 0.888 to 0.893.</p>
 <div class="table-scroll"><table class="data">
 <thead><tr>
@@ -162,5 +203,6 @@
     <span>All processing happens locally in your browser.</span>
   </div>
 </footer>
+      <script type="module" src="./src/compress-tool.ts"></script>
   </body>
 </html>

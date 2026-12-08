@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" font-family="system-ui,sans-serif">
+<rect width="760" height="250" fill="#ffffff"/>
+<text x="16" y="26" font-size="15" font-weight="700" fill="#1b1b1f">Downscaling methods, same source edge</text>
+<g font-size="12" fill="#1b1b1f">
+<text x="40" y="56" font-weight="700">Nearest neighbour</text>
+<g>
+<rect x="40" y="66" width="44" height="44" fill="#2563eb"/><rect x="84" y="66" width="44" height="44" fill="#2563eb"/><rect x="128" y="66" width="44" height="44" fill="#93c5fd"/><rect x="172" y="66" width="44" height="44" fill="#ffffff" stroke="#e5e7eb"/>
+<rect x="40" y="110" width="44" height="44" fill="#2563eb"/><rect x="84" y="110" width="44" height="44" fill="#93c5fd"/><rect x="128" y="110" width="44" height="44" fill="#ffffff" stroke="#e5e7eb"/><rect x="172" y="110" width="44" height="44" fill="#ffffff" stroke="#e5e7eb"/>
+</g>
+<text x="40" y="178" font-size="11">Picks one source pixel.</text>
+<text x="40" y="194" font-size="11">Fast, but edges alias.</text>
+<text x="40" y="214" font-size="11" fill="#b45309">Measured SSIM 0.645 (2000→500)</text>
+
+<text x="300" y="56" font-weight="700">Bilinear</text>
+<g>
+<rect x="300" y="66" width="44" height="44" fill="#2563eb"/><rect x="344" y="66" width="44" height="44" fill="#3b82f6"/><rect x="388" y="66" width="44" height="44" fill="#bfdbfe"/><rect x="432" y="66" width="44" height="44" fill="#eff6ff"/>
+<rect x="300" y="110" width="44" height="44" fill="#3b82f6"/><rect x="344" y="110" width="44" height="44" fill="#bfdbfe"/><rect x="388" y="110" width="44" height="44" fill="#eff6ff"/><rect x="432" y="110" width="44" height="44" fill="#ffffff" stroke="#e5e7eb"/>
+</g>
+<text x="300" y="178" font-size="11">Averages neighbours.</text>
+<text x="300" y="194" font-size="11">Smoother, slight blur.</text>
+<text x="300" y="214" font-size="11" fill="#047857">Measured SSIM 0.969 (2000→500)</text>
+
+<text x="560" y="56" font-weight="700">Lanczos / bicubic</text>
+<g>
+<rect x="560" y="66" width="44" height="44" fill="#1d4ed8"/><rect x="604" y="66" width="44" height="44" fill="#2563eb"/><rect x="648" y="66" width="44" height="44" fill="#dbeafe"/><rect x="692" y="66" width="44" height="44" fill="#ffffff" stroke="#e5e7eb"/>
+<rect x="560" y="110" width="44" height="44" fill="#2563eb"/><rect x="604" y="110" width="44" height="44" fill="#dbeafe"/><rect x="648" y="110" width="44" height="44" fill="#ffffff" stroke="#e5e7eb"/><rect x="692" y="110" width="44" height="44" fill="#ffffff" stroke="#e5e7eb"/>
+</g>
+<text x="560" y="178" font-size="11">Weighted wider kernel.</text>
+<text x="560" y="194" font-size="11">Sharpest edges, slower.</text>
+<text x="560" y="214" font-size="11" fill="#047857">Measured SSIM 0.974–0.978 (2000→500)</text>
+</g>
+<text x="16" y="240" font-size="11" fill="#777">Schematic edge rendering; SSIM values from the on-site resize study (assets/bench, study C).</text>
+</svg>

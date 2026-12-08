@@ -28,7 +28,8 @@
     <meta name="twitter:title" content="Free Background Remover &amp; Image Resizer Online | FitMyPic" />
     <meta name="twitter:description" content="Remove solid or near-solid backgrounds and resize or compress JPG, PNG, and WebP files — privately, in your browser. No upload, no account." />
     <meta name="twitter:image" content="https://www.fitmypic.com/og-image.png" />
-<script
+<!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
+    <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002"
       crossorigin="anonymous"
@@ -38,7 +39,7 @@
     <link rel="stylesheet" href="./identity-fit.css" />
     <link rel="stylesheet" href="./homepage.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic", "url": "https://www.fitmypic.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based background remover, image resizer, and compressor.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Solid background removal", "Transparent PNG export", "Solid background replacement (white, black, or custom color)", "High-quality image resizing", "Image compression to target KB", "Centered crop ratios", "Rotate and flip controls", "JPG, PNG, and WebP conversion", "Original and result comparison", "Measured output file size", "Social media size presets", "Local browser processing"], "dateModified": "2026-10-08"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic", "url": "https://www.fitmypic.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based background remover, image resizer, and compressor.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Solid background removal", "Transparent PNG export", "Solid background replacement (white, black, or custom color)", "High-quality image resizing", "Image compression to target KB", "Centered crop ratios", "Rotate and flip controls", "JPG, PNG, and WebP conversion", "Original and result comparison", "Measured output file size", "Social media size presets", "Local browser processing"], "dateModified": "2026-12-08"}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my images uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Background removal, resizing, compression, and previews run locally in your browser. Your files are not sent to a FitMyPic server."}},{"@type":"Question","name":"What kinds of backgrounds can be removed?","acceptedAnswer":{"@type":"Answer","text":"Solid and near-solid backgrounds work best. Detailed or busy scenes may need a dedicated AI editor."}},{"@type":"Question","name":"Can I hit an exact file-size limit?","acceptedAnswer":{"@type":"Answer","text":"For JPG and WebP, FitMyPic searches for the closest measured result. Exact bytes cannot be guaranteed because image content affects compression."}},{"@type":"Question","name":"Which format should I export?","acceptedAnswer":{"@type":"Answer","text":"Use PNG for transparency and sharp graphics, JPG for broadly compatible photos, or WebP for modern web delivery. The measured output size is shown before download."}}]}
@@ -262,6 +263,18 @@
       <section class="hp-section hp-section-compact" aria-label="Privacy and capability limits">
         <div class="hp-section-inner">
           <div class="trust-strip"><strong>Your images stay on this device.</strong><span>Solid-background removal works best on flat or near-solid colors.</span><span>Target file sizes are measured approximations, not exact-byte guarantees.</span></div>
+        </div>
+      </section>
+
+      <section class="hp-section hp-section-compact" aria-labelledby="measured-title">
+        <div class="hp-section-inner">
+          <div class="section-head compact-head"><p class="eyebrow">Measured, not promised</p><h2 id="measured-title">What the numbers on this page mean</h2></div>
+          <p>FitMyPic's tools report the size of the file they actually produced, measured from the encoded bytes — never an estimate from the quality slider. That distinction matters because quality settings do not map to sizes the way intuition suggests. In our benchmark corpus (six images, measured October 2026), a 1920×1000 photo encoded as JPG cost 141.2 KB at quality 75, 270.2 KB at quality 85, and 952.8 KB at quality 95, while structural similarity moved from 0.888 to 0.892 and then stopped improving. The last ten quality points tripled the file for a change no viewer can see. It is why the tools default to the low eighties and why the target-size search — which binary-searches quality until the measured output fits your limit — finds smaller files than manual slider guessing.</p>
+          <figure>
+            <img src="./assets/chart-jpeg-quality.svg" width="760" height="330" alt="Chart of measured JPEG file size and similarity across quality settings for a photo and a screenshot" />
+            <figcaption>Measured: photo size explodes past q90 while similarity flatlines; screenshot quality barely moves at any setting, which is why screenshots belong in PNG.</figcaption>
+          </figure>
+          <p>Resizing follows the same evidence-first rule. Reducing an image is not one operation: our downscale study measured SSIM 0.645 for nearest-neighbour against 0.978 for bicubic on a 2000→500 px reduction, so the tools downscale progressively with high-quality smoothing instead of in a single crude step. Background removal is deliberately narrower in scope: it keys out solid and near-solid colours with edge-connected flood fill, tolerance, and feathering — the right tool for product shots and logos on flat backdrops, and honestly not a substitute for AI matting on hair or busy scenes. For format conversion and transparency work beyond that, our sister site <a href="https://www.pngtoolbox.com/">PNGToolbox</a> covers WebP/PNG conversion in depth; FitMyPic stays focused on dimensions and bytes. Every claim in the guides links back to the published benchmark data, and the <a href="./image-output-testing.html">testing method page</a> documents how output is verified before release.</p>
         </div>
       </section>
 

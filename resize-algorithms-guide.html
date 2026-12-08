@@ -19,6 +19,7 @@
     <meta property="og:image" content="https://www.fitmypic.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
     <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="./site.webmanifest" />
@@ -26,7 +27,7 @@
     <link rel="stylesheet" href="./identity-fit.css" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "Resize algorithms compared: nearest, bilinear, bicubic, Lanczos", "description": "Nearest, bilinear, bicubic and Lanczos tested on downscaling and upscaling: aliasing, ringing, detail and even the JPEG size of the result. Which one each job actually needs.", "url": "https://www.fitmypic.com/resize-algorithms-guide.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-10-22", "author": {"@type": "Organization", "name": "FitMyPic Editorial", "url": "https://www.fitmypic.com/editorial-standards.html"}, "publisher": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "isPartOf": {"@type": "WebSite", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "Resize algorithms compared: nearest, bilinear, bicubic, Lanczos", "description": "Nearest, bilinear, bicubic and Lanczos tested on downscaling and upscaling: aliasing, ringing, detail and even the JPEG size of the result. Which one each job actually needs.", "url": "https://www.fitmypic.com/resize-algorithms-guide.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "FitMyPic Editorial", "url": "https://www.fitmypic.com/editorial-standards.html"}, "publisher": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "isPartOf": {"@type": "WebSite", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}}
     </script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fitmypic.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.fitmypic.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Resizing", "item": "https://www.fitmypic.com/resize-algorithms-guide.html"}]}
@@ -55,7 +56,7 @@
           <div class="authorline">
             <span><strong>By FitMyPic Editorial</strong></span>
             <span>Published 2026-10-22</span>
-            <span>Last reviewed 2026-10-22</span>
+            <span>Last reviewed 2026-12-08</span>
             <span><a href="./editorial-standards.html">How we test</a></span>
           </div>
           <div class="prose">
@@ -176,6 +177,10 @@
 <p>Nearest neighbour is not a subtle failure. It reads one of every sixteen pixels and ignores the rest, so a fine repeating pattern in the source turns into a coarse repeating pattern in the output — the classic moiré you see in photographs of fabric, brickwork or a computer screen. That is why it is the right choice only for pixel art, where every source pixel is <em>supposed</em> to stay a block.</p>
 <p>Between bilinear, bicubic and Lanczos the differences are small when shrinking: bicubic matched the reference most closely, Lanczos left slightly more residual noise because its wider kernel keeps more high-frequency energy. All three are acceptable; none of them is close to nearest.</p>
 <h2 id="shrinking-a-real-photograph">Shrinking a real photograph</h2>
+<figure>
+<img src="./assets/diagram-resize-methods.svg" width="760" height="240" alt="Diagram comparing nearest-neighbour, bilinear, bicubic, and Lanczos downscaling with measured similarity scores" />
+<figcaption>The method gap in one picture: crude sampling aliases; area-averaging filters keep structure. FitMyPic's tools use progressive high-quality smoothing.</figcaption>
+</figure>
 <p>The prediction pattern holds on photographic content, where the measure is how close each method comes to a straight area average.</p>
 <div class="table-scroll"><table class="data">
 <thead><tr>

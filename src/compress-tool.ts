@@ -8,6 +8,9 @@
  * dimensions step down if quality alone cannot reach the target.
  */
 
+import { trackCompleted, trackDownload, trackFileAdded, trackTool } from "./analytics";
+import { initPeerUi } from "./peer-ui";
+
 function required<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
   if (!element) throw new Error(`Missing required element: ${selector}`);
@@ -42,6 +45,7 @@ type Loaded = { bitmap: ImageBitmap; name: string; bytes: number };
 let loaded: Loaded | null = null;
 let output: { blob: Blob; width: number; height: number } | null = null;
 let previewUrl: string | null = null;
+let originalPreviewUrl: string | null = null;
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -57,6 +61,7 @@ async function loadFile(file: File): Promise<void> {
   try {
     const bitmap = await createImageBitmap(file);
     loaded = { bitmap, name: file.name, bytes: file.size };
+    trackFileAdded(1, "file");
     output = null;
     downloadButton.disabled = true;
     widthInput.value = String(bitmap.width);
@@ -64,7 +69,9 @@ async function loadFile(file: File): Promise<void> {
     originalMetric.textContent = `${bitmap.width}×${bitmap.height} · ${formatBytes(file.size)}`;
     outputMetric.textContent = "Measured after processing";
     if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (originalPreviewUrl) URL.revokeObjectURL(originalPreviewUrl);
     previewUrl = URL.createObjectURL(file);
+    originalPreviewUrl = previewUrl;
     preview.src = previewUrl;
     preview.hidden = false;
     runButton.disabled = false;
@@ -190,8 +197,43 @@ async function run(): Promise<void> {
     }
     output = { blob, width, height };
     const saved = loaded.bytes > 0 ? Math.round((1 - blob.size / loaded.bytes) * 100) : 0;
-    outputMetric.textContent = `${width}×${height} · ${formatBytes(blob.size)} (${saved >= 0 ? `${saved}% smaller` : `${Math.abs(saved)}% larger`})`;
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    outputMetric.textContent = `${formatBytes(loaded.bytes)} → ${formatBytes(blob.size)}${saved > 0 ? ` · Save ${saved}%` : ""} · ${width}×${height}`;
+    outputMetric.classList.add("savings-big");
+    trackCompleted({ output_format: type, target_mode: targetBytes > 0 ? "target" : "quality" });
+    // Before/After compare slider over the preview image.
+    const stage = preview.parentElement;
+    if (stage && originalPreviewUrl) {
+      stage.classList.add("compare-stage");
+      let orig = stage.querySelector<HTMLImageElement>(".compare-original");
+      if (!orig) {
+        orig = document.createElement("img");
+        orig.className = "compare-original";
+        orig.alt = "Original image";
+        stage.append(orig);
+        const divider = document.createElement("div");
+        divider.className = "compare-divider";
+        stage.append(divider);
+        const controls = document.createElement("div");
+        controls.className = "compare-controls";
+        controls.innerHTML = '<div class="compare-labels"><span>Original</span><span>Result</span></div>';
+        const range = document.createElement("input");
+        range.type = "range"; range.min = "0"; range.max = "100"; range.value = "50";
+        range.className = "compare-range";
+        range.setAttribute("aria-label", "Before and after comparison slider");
+        range.addEventListener("input", () => {
+          const pct = Number(range.value);
+          stage.style.setProperty("--compare-split", pct + "%");
+          if (orig) orig.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        });
+        range.addEventListener("change", () => trackTool("compare_drag", { split: Number(range.value) }));
+        controls.append(range);
+        stage.insertAdjacentElement("afterend", controls);
+      }
+      orig.src = originalPreviewUrl;
+      preview.classList.add("compare-result");
+      stage.style.setProperty("--compare-split", "50%");
+      orig.style.clipPath = "inset(0 50% 0 0)";
+    }
     previewUrl = URL.createObjectURL(blob);
     preview.src = previewUrl;
     downloadButton.disabled = false;
@@ -233,6 +275,7 @@ qualityInput.addEventListener("input", () => {
 runButton.addEventListener("click", () => void run());
 downloadButton.addEventListener("click", () => {
   if (!output || !loaded) return;
+  trackDownload("single", { output_format: formatSelect.value });
   const base = loaded.name.replace(/\.[^.]+$/, "") || "image";
   const url = URL.createObjectURL(output.blob);
   const a = document.createElement("a");
@@ -253,3 +296,5 @@ resetButton.addEventListener("click", () => {
   downloadButton.disabled = true;
   setStatus("Choose an image to begin.");
 });
+
+initPeerUi();

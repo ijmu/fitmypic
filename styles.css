@@ -1003,3 +1003,29 @@ input[type="range"]::-moz-range-thumb {
   .control-section, .preset-settings, .transparent-settings { padding: 14px; }
   .tool-grid, .preset-tool-grid, .transparent-grid { gap: 16px; }
 }
+
+/* Peer redesign 2026-12-10 */
+.hp-hero { padding: 26px 22px 10px; }
+.hp-hero-inner { gap: 8px; }
+.hp-toolcard .hp-steps, .hp-toolcard .hp-chips { margin-top: 16px; }
+.dropzone-micro { margin: 8px 0 0; font-size: 0.8rem; color: var(--ink-3); text-align: center; }
+.try-sample, .sample-action { min-height: 44px; font-weight: 700; }
+.savings-big { font-size: 1.15rem; font-weight: 800; color: var(--ink); margin: 6px 0; }
+.result-compare { font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+.kb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.kb-chip { min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-soft); color: var(--ink-2); font-weight: 700; white-space: nowrap; cursor: pointer; }
+.kb-chip.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.compare-stage { position: relative; overflow: hidden; touch-action: pan-y; }
+.compare-stage .compare-result { display: block; width: 100%; height: auto; }
+.compare-stage .compare-original { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.compare-divider { position: absolute; top: 0; bottom: 0; left: var(--compare-split, 50%); width: 2px; background: var(--accent); pointer-events: none; }
+.compare-divider::after { content: "\2194"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; }
+.compare-controls { margin-top: 8px; }
+.compare-labels { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--ink-3); }
+.compare-range { width: 100%; min-height: 36px; }
+.sticky-download-bar { display: none; }
+@media (max-width: 760px) {
+  .sticky-download-bar:not([hidden]) { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0,0,0,0.12); }
+  .sticky-download-bar button { width: 100%; min-height: 50px; font-size: 1rem; }
+  body { padding-bottom: 76px; }
+}

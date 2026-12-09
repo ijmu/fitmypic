@@ -85,6 +85,9 @@ function fileToImage(file: File): Promise<HTMLImageElement> {
   });
 }
 
+import { trackCompleted, trackDownload, trackFileAdded } from "./analytics";
+import { initPeerUi } from "./peer-ui";
+
 function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -135,6 +138,7 @@ function makeRow(file: File): QueueItem {
 }
 
 function addFiles(files: FileList): void {
+  if (files.length) trackFileAdded(files.length, "file");
   const accepted = Array.from(files).filter((file) =>
     ["image/jpeg", "image/png", "image/webp"].includes(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name));
   queue.push(...accepted.map(makeRow));
@@ -210,7 +214,7 @@ function renderOutput(output: OutputItem): void {
   action.type = "button";
   action.className = "secondary-button";
   action.textContent = "Download";
-  action.addEventListener("click", () => downloadBlob(output.blob, output.filename));
+  action.addEventListener("click", () => { trackDownload("single", { tool: "batch" }); downloadBlob(output.blob, output.filename); });
   row.append(info, action);
   resultsElement.append(row);
 }
@@ -314,7 +318,7 @@ zipButton.addEventListener("click", async () => {
     // STORE: JPG/PNG/WebP are already compressed, DEFLATE would burn memory
     // and CPU for no meaningful gain.
     const archive = await zip.generateAsync({ type: "blob", compression: "STORE" });
-    downloadBlob(archive, `fitmypic-batch-${outputs.length}-files.zip`);
+    trackDownload("zip", { tool: "batch", file_count: outputs.length }); downloadBlob(archive, `fitmypic-batch-${outputs.length}-files.zip`);
     status.textContent = `ZIP downloaded (${formatBytes(archive.size)}, ${outputs.length} files).`;
   } catch {
     status.textContent = "This browser could not build the ZIP archive.";
@@ -336,3 +340,5 @@ dropzone.addEventListener("drop", (event) => {
 qualityInput.addEventListener("input", () => { qualityValue.textContent = `${Math.round(Number(qualityInput.value) * 100)}%`; });
 
 renderQueue();
+
+initPeerUi();

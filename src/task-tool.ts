@@ -1,4 +1,5 @@
-export {};
+import { trackCompleted, trackDownload, trackFileAdded, trackSample } from "./analytics";
+import { initPeerUi } from "./peer-ui";
 
 type FitMode = "cover" | "contain";
 
@@ -108,12 +109,14 @@ async function render(): Promise<void> {
       ? await blobNearTarget(resultCanvas, targetKb * 1024, version)
       : await canvasToBlob(resultCanvas, formatSelect.value, Number(qualityInput.value));
     if (version !== renderVersion) return;
-    outputMetric.textContent = `${targetWidth} x ${targetHeight}, ${formatBytes(outputBlob.size)}, ${formatSelect.selectedOptions[0].text}`;
+    const savedPct = sourceFile ? Math.round((1 - outputBlob.size / sourceFile.size) * 100) : 0;
+    outputMetric.textContent = `${formatBytes(sourceFile?.size ?? 0)} → ${formatBytes(outputBlob.size)}${savedPct > 0 ? ` · Save ${savedPct}%` : ""} · ${targetWidth} x ${targetHeight}`;
     const targetNote = targetKb >= 10 && formatSelect.value === "image/png"
       ? " PNG is lossless, so a precise KB target is not guaranteed."
       : "";
     status.textContent = `Result measured and ready to download.${targetNote}`;
     downloadButton.disabled = false;
+    trackCompleted({ tool: "task", output_format: formatSelect.value });
   } catch (error) {
     if (!(error instanceof DOMException && error.name === "AbortError")) {
       status.textContent = error instanceof Error ? error.message : "The preview could not be created.";
@@ -146,6 +149,7 @@ async function loadFile(file: File): Promise<void> {
   });
   sourceImage = image;
   sourceFile = file;
+  trackFileAdded(1, "file");
   originalImage.src = sourceUrl;
   originalImage.alt = `Original ${file.name}`;
   originalMetric.textContent = `${image.naturalWidth} x ${image.naturalHeight}, ${formatBytes(file.size)}`;
@@ -224,6 +228,7 @@ input.addEventListener("change", () => {
   if (file) void loadFile(file).catch((error) => { status.textContent = error.message; });
 });
 sampleButton.addEventListener("click", (event) => {
+  trackSample("task");
   event.stopPropagation();
   void makeSample().then(loadFile).catch((error) => { status.textContent = error.message; });
 });
@@ -247,8 +252,11 @@ downloadButton.addEventListener("click", () => {
   link.click();
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  trackDownload("single", { tool: "task" });
   status.textContent = `Downloaded the measured ${formatBytes(outputBlob.size)} result.`;
 });
 
 qualityValue.textContent = `${Math.round(Number(qualityInput.value) * 100)}%`;
 reset();
+
+initPeerUi();

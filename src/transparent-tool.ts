@@ -1,4 +1,5 @@
-export {};
+import { trackCompleted, trackDownload, trackFileAdded, trackSample } from "./analytics";
+import { initPeerUi } from "./peer-ui";
 
 type Rgb = { r: number; g: number; b: number };
 
@@ -148,6 +149,7 @@ async function process(): Promise<void> {
     ? "Result measured. Sample another color or download the PNG."
     : "Background replaced. Review the result, then download the PNG.";
   downloadButton.disabled = false;
+  trackCompleted({ tool: "transparent" });
 }
 
 function show(mode: "result" | "original"): void {
@@ -174,6 +176,7 @@ async function loadFile(file: File): Promise<void> {
     image.src = url;
   });
   sourceFile = file;
+  trackFileAdded(1, "file");
   document.body.classList.add("has-transparent-source");
   originalCanvas.width = image.naturalWidth;
   originalCanvas.height = image.naturalHeight;
@@ -278,6 +281,7 @@ fileInput.addEventListener("change", () => {
   if (file) void loadFile(file).catch((error) => { status.textContent = error.message; });
 });
 sampleButton.addEventListener("click", (event) => {
+  trackSample("transparent");
   event.stopPropagation();
   void makeSample().then(loadFile).catch((error) => { status.textContent = error.message; });
 });
@@ -304,6 +308,7 @@ downloadButton.addEventListener("click", () => {
   link.click();
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  trackDownload("single", { tool: "transparent" });
   status.textContent = `Downloaded ${formatBytes(outputBlob.size)} ${filled ? "PNG with replaced background" : "transparent PNG"}.`;
 });
 
@@ -316,3 +321,5 @@ fillSelect?.addEventListener("input", () => {
 fillColorInput?.addEventListener("input", () => { if (originalData) void process(); });
 
 reset();
+
+initPeerUi();

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
     <link rel="manifest" href="/site.webmanifest" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
-    <title>Free Background Remover &amp; Image Resizer Online | FitMyPic</title>
+    <title>Free Image Resizer, Compressor &amp; Background Remover Online — No Upload | FitMyPic</title>
     <meta
       name="description"
       content="Remove solid or near-solid backgrounds and resize or compress JPG, PNG, and WebP files free online. Everything runs locally in your browser — no upload, no account, no watermarks."
@@ -48,7 +48,7 @@
       {"@context":"https://schema.org","@type":"HowTo","name":"Resize and compress an image without uploading it","description":"Use FitMyPic's browser-local tool to resize or compress a JPG, PNG, or WebP image and download the measured result.","totalTime":"PT1M","step":[{"@type":"HowToStep","position":1,"name":"Choose an image","text":"Pick or drop a JPG, PNG, or WebP file. Processing happens on your device; nothing is uploaded."},{"@type":"HowToStep","position":2,"name":"Adjust size and quality","text":"Set the output dimensions, format, and quality — or enter a target size in KB and let the search find the closest measured result."},{"@type":"HowToStep","position":3,"name":"Download the measured result","text":"Compare the result against the original, check the measured output size, and download the file."}]}
     </script>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my images uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Background removal, resizing, compression, and previews run locally in your browser. Your files are not sent to a FitMyPic server."}},{"@type":"Question","name":"What kinds of backgrounds can be removed?","acceptedAnswer":{"@type":"Answer","text":"Solid and near-solid backgrounds work best. Detailed or busy scenes may need a dedicated AI editor."}},{"@type":"Question","name":"Can I hit an exact file-size limit?","acceptedAnswer":{"@type":"Answer","text":"For JPG and WebP, FitMyPic searches for the closest measured result. Exact bytes cannot be guaranteed because image content affects compression."}},{"@type":"Question","name":"Which format should I export?","acceptedAnswer":{"@type":"Answer","text":"Use PNG for transparency and sharp graphics, JPG for broadly compatible photos, or WebP for modern web delivery. The measured output size is shown before download."}},{"@type":"Question","name":"What quality setting should I use?","acceptedAnswer":{"@type":"Answer","text":"For photographs, quality 75–85 is the efficient band. In our benchmark a 1920×1000 photo measured 141.2 KB at quality 75 and 270.2 KB at quality 85, while quality 95 cost 952.8 KB with no similarity gain. The tools default to the low eighties for that reason."}},{"@type":"Question","name":"Can I compress many images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. The batch compressor applies one format, quality, and max-width setup to a whole queue of images, processes them one at a time to protect device memory, and downloads the measured results as a single ZIP — still fully local."}}]}
+      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my images uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Background removal, resizing, compression, and previews run locally in your browser. Your files are not sent to a FitMyPic server — your browser's Network panel shows no image upload while you work."}},{"@type":"Question","name":"What kinds of backgrounds can be removed?","acceptedAnswer":{"@type":"Answer","text":"Solid and near-solid backgrounds work best — product shots, logos, and signatures on flat backdrops. Detailed or busy scenes, hair, glass, and subjects the same color as the backdrop may need a dedicated AI editor."}},{"@type":"Question","name":"Can I hit an exact file-size limit?","acceptedAnswer":{"@type":"Answer","text":"For JPG and WebP, FitMyPic searches quality (and steps dimensions down if needed) for the closest measured result. Exact bytes cannot be guaranteed because image content affects compression; the measured size is shown before download."}},{"@type":"Question","name":"Which format should I export?","acceptedAnswer":{"@type":"Answer","text":"Use PNG for transparency and sharp graphics, JPG for broadly compatible photos, or WebP for modern web delivery. The measured output size is shown before download."}},{"@type":"Question","name":"What quality setting should I use?","acceptedAnswer":{"@type":"Answer","text":"For photographs, quality 75–85 is the efficient band. In our benchmark a 1920×1000 photo measured 141.2 KB at quality 75 and 270.2 KB at quality 85, while quality 95 cost 952.8 KB with no similarity gain. The tools default to the low eighties for that reason."}},{"@type":"Question","name":"Can I compress many images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. The batch compressor applies one format, quality, and max-width setup to a whole queue of images, processes them one at a time to protect device memory, and downloads the measured results as a single ZIP — still fully local."}},{"@type":"Question","name":"Where does my download go on iPhone?","acceptedAnswer":{"@type":"Answer","text":"In Safari the file lands in Downloads (Files app → Downloads). Keep the tab open until the download finishes; nothing is saved to a server."}},{"@type":"Question","name":"Where does my download go on Android?","acceptedAnswer":{"@type":"Answer","text":"Chrome saves to the Downloads folder (Files or My Files app → Downloads). The file is written by your browser directly from this tab."}},{"@type":"Question","name":"What happens to animated images?","acceptedAnswer":{"@type":"Answer","text":"The tools work on a single still frame. An animated WebP or GIF is processed as one frame, so use a dedicated animation tool when every frame matters."}},{"@type":"Question","name":"What happens to EXIF and GPS metadata?","acceptedAnswer":{"@type":"Answer","text":"Re-encoded outputs do not carry EXIF or GPS data. The metadata panel shows what your original contains, and can download a metadata-free copy of a JPG without re-encoding it."}},{"@type":"Question","name":"What does compressing twice cost?","acceptedAnswer":{"@type":"Answer","text":"Each lossy pass (JPG/WebP) discards a little more detail. Compress once from the original at your final size instead of re-compressing an already compressed copy."}},{"@type":"Question","name":"What if the target size cannot be reached?","acceptedAnswer":{"@type":"Answer","text":"The tool first lowers quality, then steps dimensions down, and reports the closest measured result with its deviation from your target. If a form still rejects it, reduce pixel dimensions or switch PNG output to JPG/WebP."}},{"@type":"Question","name":"When does background removal fail?","acceptedAnswer":{"@type":"Answer","text":"Expect trouble with busy or gradient backdrops, hair and fur edges, transparent or reflective objects, and subjects sharing the background color. Raising tolerance removes more background but eats into similar-colored subject edges; feather softens the boundary."}},{"@type":"Question","name":"Which target KB should I pick?","acceptedAnswer":{"@type":"Answer","text":"10–20 KB suits signatures and small avatars, 50 KB is the common form-photo limit, 100–200 KB fits document scans, and 500 KB–1 MB keeps web photos crisp. The preset chips set the target in one tap."}},{"@type":"Question","name":"Can I paste an image instead of choosing a file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Copy an image and press Ctrl+V (or Cmd+V) on the page — it loads straight into the tool, still entirely on your device."}},{"@type":"Question","name":"Why is my result bigger than the original?","acceptedAnswer":{"@type":"Answer","text":"Re-encoding an already optimized file, or exporting PNG from a JPG photo, can grow the file. The savings line shows the measured change, and the original is never modified — just adjust format or quality and re-run."}}]}
     </script>
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
     <script>
@@ -71,20 +71,6 @@
           <p class="hp-badge">Local image workspace</p>
           <h1 id="page-title">Resize &amp; compress images <em>without uploading them.</em></h1>
           <p class="hp-lead">Remove solid backgrounds, resize, crop, compress, and export JPG, PNG, or WebP in your browser.</p>
-          <div class="hp-cta-row">
-            <a class="primary-button hp-cta-primary" href="#tool">Choose an image — free</a>
-            <a class="hp-cta-secondary" href="./batch-compress.html">Batch compress a whole set &rarr;</a>
-          </div>
-          <ol class="hp-steps" aria-label="How it works">
-            <li><b>1</b> Choose an image</li>
-            <li><b>2</b> Adjust size &amp; quality</li>
-            <li><b>3</b> Download the measured result</li>
-          </ol>
-          <ul class="hp-chips" aria-label="Service highlights">
-            <li>Local processing</li>
-            <li>No account</li>
-            <li>No watermark</li>
-          </ul>
         </div>
       </section>
 
@@ -103,6 +89,8 @@
             </div>
 
             <!-- Background removal panel -->
+          
+
             <div id="panelBackground" class="hp-panel" role="tabpanel" aria-labelledby="tabBackground" hidden>
               <div class="transparent-grid">
                 <div class="guide-controls">
@@ -110,7 +98,7 @@
                     <input id="transparentFile" type="file" accept="image/jpeg,image/png,image/webp" />
                     <span class="upload-mark" aria-hidden="true">+</span>
                     <strong>Choose an image</strong>
-                    <span>JPG, PNG, or WebP &middot; drop a file here</span>
+                    <span>JPG, PNG, or WebP &middot; drop a file here or paste with Ctrl+V</span>
                     <button id="transparentSample" class="try-sample" type="button">Try the built-in sample</button>
                   </div>
                   <p class="tool-boundary">Best for solid or near-solid backgrounds. Detailed or busy scenes may need a dedicated AI editor.</p>
@@ -256,9 +244,26 @@
                 </div>
               </div>
             </div>
+
+            <div class="toolcard-below">
+              <ol class="hp-steps" aria-label="How it works">
+            <li><b>1</b> Choose an image</li>
+            <li><b>2</b> Adjust size &amp; quality</li>
+            <li><b>3</b> Download the measured result</li>
+          </ol>
+              <ul class="hp-chips" aria-label="Service highlights">
+            <li>Local processing</li>
+            <li>No account</li>
+            <li>No watermark</li>
+          </ul>
+            </div>
           </div>
         </div>
       </section>
+          
+
+          
+
 
       <!-- ===== Compact supporting content ===== -->
       <section class="hp-section hp-section-compact" aria-labelledby="tools-title">
@@ -273,6 +278,7 @@
             <a class="tool-link" href="./image-size-checker.html"><span>Inspect</span><strong>Check image size</strong><small>Read dimensions and file size without uploading.</small></a>
             <a class="tool-link" href="./image-metadata-viewer.html"><span>Metadata</span><strong>View image metadata</strong><small>Inspect available EXIF details locally.</small></a>
             <a class="tool-link" href="./remove-background-from-image.html"><span>Background</span><strong>Remove a solid background</strong><small>Create transparency or add a solid color.</small></a>
+            <a class="tool-link" href="https://www.pngtoolbox.com/?utm_source=fitmypic&amp;utm_medium=sister&amp;utm_campaign=peer20261210"><span>Sister site</span><strong>Convert WebP &amp; PNG</strong><small>PNGToolbox: batch WebP to PNG/JPG with measured results — also local.</small></a>
           </div>
         </div>
       </section>
@@ -311,10 +317,10 @@
     <section class="hp-section hp-section-compact" aria-labelledby="latest-title">
       <h2 id="latest-title">Latest pages</h2>
       <ul class="latest-pages">
-        <li><a href="./batch-compress.html">Batch Image Compressor & Resizer</a> <time datetime="2026-12-09">2026-12-09</time></li>
-        <li><a href="./compress-image-to-50kb.html">Compress an Image to 50KB</a> <time datetime="2026-12-09">2026-12-09</time></li>
+        <li><a href="./batch-compress.html">Batch Image Compressor Online</a> <time datetime="2026-12-09">2026-12-09</time></li>
+        <li><a href="./compress-image-to-50kb.html">Compress Image to 50KB Online</a> <time datetime="2026-12-09">2026-12-09</time></li>
         <li><a href="./compress-image.html">Compress an Image Online</a> <time datetime="2026-12-09">2026-12-09</time></li>
-        <li><a href="./compress-image-to-100kb.html">Compress Image to 100KB</a> <time datetime="2026-12-08">2026-12-08</time></li>
+        <li><a href="./compress-image-to-100kb.html">Compress Image to 100KB Online</a> <time datetime="2026-12-08">2026-12-08</time></li>
         <li><a href="./form-rejected-photo.html">Why Your Form Rejected Your Photo: 4 Real Reasons</a> <time datetime="2026-12-08">2026-12-08</time></li>
         <li><a href="./guides.html">Image guides: resizing, compression, print and documents</a> <time datetime="2026-12-08">2026-12-08</time></li>
       </ul>
@@ -324,12 +330,22 @@
         <div class="hp-section-inner faq-layout">
           <div class="section-head compact-head"><p class="eyebrow">FAQ</p><h2 id="faq-title">Before you edit</h2></div>
           <div class="hp-faq-list">
-            <details><summary>Are my images uploaded anywhere?</summary><p>No. Background removal, resizing, compression, and previews run locally in your browser. Your files are not sent to a FitMyPic server.</p></details>
-            <details><summary>What kinds of backgrounds can be removed?</summary><p>Solid and near-solid backgrounds work best. Detailed or busy scenes may need a dedicated AI editor.</p></details>
-            <details><summary>Can I hit an exact file-size limit?</summary><p>For JPG and WebP, FitMyPic searches for the closest measured result. Exact bytes cannot be guaranteed because image content affects compression.</p></details>
+            <details><summary>Are my images uploaded anywhere?</summary><p>No. Background removal, resizing, compression, and previews run locally in your browser. Your files are not sent to a FitMyPic server — your browser's Network panel shows no image upload while you work.</p></details>
+            <details><summary>What kinds of backgrounds can be removed?</summary><p>Solid and near-solid backgrounds work best — product shots, logos, and signatures on flat backdrops. Detailed or busy scenes, hair, glass, and subjects the same color as the backdrop may need a dedicated AI editor.</p></details>
+            <details><summary>Can I hit an exact file-size limit?</summary><p>For JPG and WebP, FitMyPic searches quality (and steps dimensions down if needed) for the closest measured result. Exact bytes cannot be guaranteed because image content affects compression; the measured size is shown before download.</p></details>
             <details><summary>Which format should I export?</summary><p>Use PNG for transparency and sharp graphics, JPG for broadly compatible photos, or WebP for modern web delivery. The measured output size is shown before download.</p></details>
-            <details><summary>What quality setting should I use?</summary><p>For photographs, quality 75–85 is the efficient band. In our benchmark a 1920×1000 photo measured 141.2 KB at quality 75 and 270.2 KB at quality 85, while quality 95 cost 952.8 KB with no similarity gain. The tools default to the low eighties for that reason — see the <a href="./jpeg-quality-benchmark.html">measured JPEG benchmark</a>.</p></details>
-            <details><summary>Can I compress many images at once?</summary><p>Yes. The <a href="./batch-compress.html">batch compressor</a> applies one format, quality, and max-width setup to a whole queue of images, processes them one at a time to protect device memory, and downloads the measured results as a single ZIP — still fully local.</p></details>
+            <details><summary>What quality setting should I use?</summary><p>For photographs, quality 75–85 is the efficient band. In our benchmark a 1920×1000 photo measured 141.2 KB at quality 75 and 270.2 KB at quality 85, while quality 95 cost 952.8 KB with no similarity gain. The tools default to the low eighties for that reason.</p></details>
+            <details><summary>Can I compress many images at once?</summary><p>Yes. The batch compressor applies one format, quality, and max-width setup to a whole queue of images, processes them one at a time to protect device memory, and downloads the measured results as a single ZIP — still fully local.</p></details>
+            <details><summary>Where does my download go on iPhone?</summary><p>In Safari the file lands in Downloads (Files app → Downloads). Keep the tab open until the download finishes; nothing is saved to a server.</p></details>
+            <details><summary>Where does my download go on Android?</summary><p>Chrome saves to the Downloads folder (Files or My Files app → Downloads). The file is written by your browser directly from this tab.</p></details>
+            <details><summary>What happens to animated images?</summary><p>The tools work on a single still frame. An animated WebP or GIF is processed as one frame, so use a dedicated animation tool when every frame matters.</p></details>
+            <details><summary>What happens to EXIF and GPS metadata?</summary><p>Re-encoded outputs do not carry EXIF or GPS data. The metadata panel shows what your original contains, and can download a metadata-free copy of a JPG without re-encoding it.</p></details>
+            <details><summary>What does compressing twice cost?</summary><p>Each lossy pass (JPG/WebP) discards a little more detail. Compress once from the original at your final size instead of re-compressing an already compressed copy.</p></details>
+            <details><summary>What if the target size cannot be reached?</summary><p>The tool first lowers quality, then steps dimensions down, and reports the closest measured result with its deviation from your target. If a form still rejects it, reduce pixel dimensions or switch PNG output to JPG/WebP.</p></details>
+            <details><summary>When does background removal fail?</summary><p>Expect trouble with busy or gradient backdrops, hair and fur edges, transparent or reflective objects, and subjects sharing the background color. Raising tolerance removes more background but eats into similar-colored subject edges; feather softens the boundary.</p></details>
+            <details><summary>Which target KB should I pick?</summary><p>10–20 KB suits signatures and small avatars, 50 KB is the common form-photo limit, 100–200 KB fits document scans, and 500 KB–1 MB keeps web photos crisp. The preset chips set the target in one tap.</p></details>
+            <details><summary>Can I paste an image instead of choosing a file?</summary><p>Yes. Copy an image and press Ctrl+V (or Cmd+V) on the page — it loads straight into the tool, still entirely on your device.</p></details>
+            <details><summary>Why is my result bigger than the original?</summary><p>Re-encoding an already optimized file, or exporting PNG from a JPG photo, can grow the file. The savings line shows the measured change, and the original is never modified — just adjust format or quality and re-run.</p></details>
           </div>
         </div>
       </section>

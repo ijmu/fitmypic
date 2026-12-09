@@ -1,5 +1,7 @@
 import picaFactory from "pica";
 import { readImageMeta, stripJpegMetadata } from "./exif";
+import { trackCompleted, trackDownload, trackFileAdded, trackSample } from "./analytics";
+import { initPeerUi } from "./peer-ui";
 
 const pica = picaFactory({ features: ["js", "wasm", "ww"] });
 
@@ -244,6 +246,15 @@ async function updatePreview(): Promise<void> {
     outputMeta.textContent = `${result.width} x ${result.height}, ${formatBytes(blob.size)}`;
     const saving = sourceFile ? (1 - blob.size / sourceFile.size) * 100 : 0;
     previewMeasure.textContent = saving > 0 ? `${saving.toFixed(0)}% smaller · ${formatBytes(blob.size)}` : `${formatBytes(blob.size)} output`;
+    let savingsBig = document.querySelector<HTMLElement>("#savingsBig");
+    if (!savingsBig) {
+      savingsBig = document.createElement("p");
+      savingsBig.id = "savingsBig";
+      savingsBig.className = "savings-big";
+      previewMeasure.insertAdjacentElement("afterend", savingsBig);
+    }
+    savingsBig.textContent = sourceFile ? `${formatBytes(sourceFile.size)} → ${formatBytes(blob.size)}${saving > 0 ? ` · Save ${saving.toFixed(0)}%` : ""}` : "";
+    trackCompleted({ output_format: formatSelect.value, target_mode: Number(targetSizeInput.value) >= 10 ? "target" : "quality" });
     setStatus("Preview ready. Compare the result, then download when it looks right.");
   } catch (error) {
     if (!(error instanceof DOMException && error.name === "AbortError")) setStatus(error instanceof Error ? error.message : "Preview failed.");
@@ -361,6 +372,7 @@ async function loadFile(file: File | undefined): Promise<void> {
   }
   setStatus("Reading your image on this device...");
   sourceFile = file;
+  trackFileAdded(1, "file");
   const image = await fileToImage(file);
   const sourcePixels = image.naturalWidth * image.naturalHeight;
   if (image.naturalWidth > MAX_EDGE || image.naturalHeight > MAX_EDGE || sourcePixels > MAX_SOURCE_PIXELS) {
@@ -457,6 +469,7 @@ flipVerticalBtn.addEventListener("click", () => { flipY *= -1; schedulePreview()
 resetTransformBtn.addEventListener("click", () => resetTransforms());
 resetBtn.addEventListener("click", resetAll);
 sampleImageBtn.addEventListener("click", async () => {
+  trackSample("resize");
   sampleImageBtn.disabled = true;
   setStatus("Creating a local sample...");
   try {
@@ -490,6 +503,7 @@ downloadBtn.addEventListener("click", async () => {
     const blob = await canvasBlob(canvas, formatSelect.value, Number(qualityInput.value));
     if (token !== renderToken) return;
     progressBar.value = 100;
+    trackDownload("single", { output_format: formatSelect.value });
     downloadBlob(blob, "", canvas.width, canvas.height);
     setStatus(`Downloaded ${formatBytes(blob.size)} image.`);
   } catch (error) {
@@ -510,6 +524,7 @@ targetDownloadBtn.addEventListener("click", async () => {
     const result = await exportNearTarget(canvas, targetKb * 1024, token);
     qualityInput.value = result.quality.toFixed(2);
     qualityOutput.textContent = `${Math.round(result.quality * 100)}%`;
+    trackDownload("single", { output_format: formatSelect.value, target_mode: "target" });
     downloadBlob(result.blob, `target-${targetKb}kb`, canvas.width, canvas.height);
     const deviation = ((result.blob.size - targetKb * 1024) / (targetKb * 1024)) * 100;
     const direction = deviation >= 0 ? "over" : "under";
@@ -546,4 +561,5 @@ function applyQueryPreset(): void {
 
 bindDropzone();
 enableControls(false);
+initPeerUi();
 applyQueryPreset();

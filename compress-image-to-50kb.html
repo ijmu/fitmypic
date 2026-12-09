@@ -24,7 +24,13 @@
     <meta property="og:description" content="What 50KB buys per image type, measured on our published test corpus. Then hit the target with the quality search — fully local." />
     <meta property="og:url" content="https://www.fitmypic.com/compress-image-to-50kb.html" />
     <meta property="og:image" content="https://www.fitmypic.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FitMyPic — compress an image to 50KB with measured limits per image type" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Compress an Image to 50KB — Measured Limits, Not Guesswork | FitMyPic" />
+    <meta name="twitter:description" content="What 50KB buys per image type, measured on our published test corpus. Then hit the target with the quality search — fully local." />
+    <meta name="twitter:image" content="https://www.fitmypic.com/og-image.png" />
     <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script
       async
@@ -35,10 +41,13 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-fit.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "Compress an Image to 50KB — Measured Limits, Not Guesswork", "description": "50KB is the tightest file-size limit forms ask for. See what 50KB actually buys per image type — measured on our test corpus — then hit the target with the built-in quality search. Local processing, no upload.", "url": "https://www.fitmypic.com/compress-image-to-50kb.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "publisher": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "dateModified": "2026-12-08", "datePublished": "2026-11-07"}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "Compress an Image to 50KB — Measured Limits, Not Guesswork", "description": "50KB is the tightest file-size limit forms ask for. See what 50KB actually buys per image type — measured on our test corpus — then hit the target with the built-in quality search. Local processing, no upload.", "url": "https://www.fitmypic.com/compress-image-to-50kb.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "publisher": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "dateModified": "2026-12-09", "datePublished": "2026-11-07"}
     </script>
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my 50KB file still get rejected?", "acceptedAnswer": {"@type": "Answer", "text": "Size limits usually come with a minimum pixel dimension and a format list. A file can be under 50KB and still be rejected for being too small in pixels or for being a PNG where JPG is required. Check all three constraints before resubmitting."}}, {"@type": "Question", "name": "The closest result is slightly over 50KB — what do I do?", "acceptedAnswer": {"@type": "Answer", "text": "The quality search lands within a few percent of the target, and 'closest' can sit just above it. If the form enforces a hard 'up to 50 KB' rule, set the target to 45KB instead: the result will be comfortably under the limit."}}, {"@type": "Question", "name": "My source file is a PNG — does that matter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PNG is lossless and cannot be dialled to a byte target. Pick JPG output so the file is re-encoded and the quality search can work; for photographs this typically shrinks the file by around 96 percent before any resizing."}}, {"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compression runs locally in your browser with the canvas API — your files are never transmitted to a server."}}], "dateModified": "2026-12-08", "datePublished": "2026-11-07"}
+      {"@context":"https://schema.org","@type":"HowTo","name":"Compress an image to 50KB in four steps","description":"Hit a 50KB upload limit: crop to the demanded aspect ratio, resize to the demanded pixel count, export JPG with the target-size search, then verify all three form constraints.","totalTime":"PT2M","step":[{"@type":"HowToStep","position":1,"name":"Crop to the demanded aspect ratio","text":"Form photos usually demand a 4:5 portrait crop near 600×750 pixels. Crop first so every kept pixel is one the form will show."},{"@type":"HowToStep","position":2,"name":"Resize to the demanded pixel count","text":"At 600×750 the 50KB budget is about 0.89 bits per pixel — our test photograph fit at quality 88 and 48.1 KB. Geometry, not the slider, does the heavy lifting."},{"@type":"HowToStep","position":3,"name":"Export JPG with the 50KB target","text":"Choose JPG output so the quality search can work; PNG is lossless and cannot be dialled to a byte target. For a hard 'up to 50 KB' rule, set the target to 45KB."},{"@type":"HowToStep","position":4,"name":"Verify all three constraints","text":"Check byte size, pixel dimensions, and format against the form's rules. Being under 50KB does not help if the form also requires a minimum size or JPG only."}]}
+    </script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my 50KB file still get rejected?", "acceptedAnswer": {"@type": "Answer", "text": "Size limits usually come with a minimum pixel dimension and a format list. A file can be under 50KB and still be rejected for being too small in pixels or for being a PNG where JPG is required. Check all three constraints before resubmitting."}}, {"@type": "Question", "name": "The closest result is slightly over 50KB — what do I do?", "acceptedAnswer": {"@type": "Answer", "text": "The quality search lands within a few percent of the target, and 'closest' can sit just above it. If the form enforces a hard 'up to 50 KB' rule, set the target to 45KB instead: the result will be comfortably under the limit."}}, {"@type": "Question", "name": "My source file is a PNG — does that matter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PNG is lossless and cannot be dialled to a byte target. Pick JPG output so the file is re-encoded and the quality search can work; for photographs this typically shrinks the file by around 96 percent before any resizing."}}, {"@type": "Question", "name": "Is 50KB different from just using the 100KB guide?", "acceptedAnswer": {"@type": "Answer", "text": "In mechanics, no; in feasibility, a lot. At 100KB a 1600 × 1200 photograph reaches quality 75 with barely visible loss. At 50KB the same canvas survives only at quality 45, which is why this page spends its space on cropping and resizing rather than the slider."}}, {"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compression runs locally in your browser with the canvas API — your files are never transmitted to a server."}}], "dateModified": "2026-12-09", "datePublished": "2026-11-07"}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fitmypic.com/"},{"@type":"ListItem","position":2,"name":"Compress an Image to 50KB","item":"https://www.fitmypic.com/compress-image-to-50kb.html"}]}
@@ -62,13 +71,12 @@
       <section aria-labelledby="page-title">
         <p class="eyebrow">Target size guide</p>
         <h1 id="page-title">Compress an image to 50KB — the tightest limit forms ask for</h1>
-        <p class="page-meta">By the <a href="./about.html">FitMyPic Editorial Team</a> · Last reviewed: 8 December 2026</p>
+        <p class="page-meta">By the <a href="./about.html">FitMyPic Editorial Team</a> · Last reviewed: 9 December 2026</p>
         <p>Where a 100KB limit gives you room to work, 50KB is where upload forms start biting: signature photos on exam and government forms, some visa portals, and a handful of job applications. At this target the bits-per-pixel budget is so small that the <em>type</em> of image decides whether the result is acceptable. This page shows measured limits per image type, then hands you a compressor preset that runs the quality search for you.</p>
-        <p><a class="primary-button" href="./?target=50&amp;format=jpeg#tool">Open the compressor preset to 50KB</a></p>
+        <p><a class="primary-button" href="#compress-50kb-tool">Compress to 50 KB now</a></p>
       </section>
 
-      <section aria-labelledby="ct-title">
-          <section class="tool-embed" aria-labelledby="ct-title">
+          <section class="tool-embed" id="compress-50kb-tool" aria-labelledby="ct-title">
             <h2 id="ct-title">Compress to 50 KB now</h2>
             <div class="ct-grid">
               <div class="ct-controls">
@@ -79,12 +87,12 @@
                   <span>JPG, PNG, or WebP &middot; drop a file here</span>
                 </div>
                 <div id="ctSizeFields" class="ct-fields">
-                  <label>Width (px)<input id="ctWidth" type="number" min="1" max="12000" /></label>
-                  <label>Height (px)<input id="ctHeight" type="number" min="1" max="12000" /></label>
+                  <label>Width (px)<input id="ctWidth" type="number" min="1" max="12000" inputmode="numeric" /></label>
+                  <label>Height (px)<input id="ctHeight" type="number" min="1" max="12000" inputmode="numeric" /></label>
                 </div>
                 <div class="ct-fields">
                   <label>Format<select id="ctFormat"><option value="image/jpeg" selected>JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label>
-                  <label>Target size (KB, optional)<input id="ctTarget" type="number" min="1" placeholder="e.g. 200" /></label>
+                  <label>Target size (KB)<input id="ctTarget" type="number" min="1" placeholder="50" inputmode="numeric" /></label>
                 </div>
                 <label>Quality<div class="range-line"><input id="ctQuality" type="range" min="5" max="100" value="85" /><output id="ctQualityValue">85</output></div></label>
                 <div class="transparent-actions">
@@ -103,7 +111,19 @@
               </div>
             </div>
           </section>
-</section>
+
+      <section aria-labelledby="steps-title">
+        <div class="section-head">
+          <p class="eyebrow">Workflow</p>
+          <h2 id="steps-title">Hit 50KB in four steps</h2>
+        </div>
+        <ol class="steps">
+          <li><strong>Crop to the demanded ratio</strong><span>Form photos usually demand a 4:5 portrait crop near 600×750 px. Crop first so every kept pixel is one the form will show.</span></li>
+          <li><strong>Resize to the demanded pixels</strong><span>At 600×750 the budget is about 0.89 bits per pixel — our test photograph fit at quality 88 and 48.1 KB. Geometry does the heavy lifting.</span></li>
+          <li><strong>Export JPG, target 50KB</strong><span>JPG lets the quality search work; PNG cannot be dialled to a byte target. For a hard "up to 50 KB" rule, aim at 45KB instead.</span></li>
+          <li><strong>Verify all three constraints</strong><span>Check byte size, pixel dimensions, and format. Under 50KB still fails if the form wants a minimum size or JPG only.</span></li>
+        </ol>
+      </section>
 
       <section aria-labelledby="measured-title">
         <div class="section-head">
@@ -137,8 +157,8 @@
           <h2 id="formspec-title">The 600 × 750 case: 50KB is comfortable there</h2>
         </div>
         <p>Most visa and exam portals ask for a photo near 600 × 750 pixels (a 4:5 portrait crop) — our <a href="./passport-photo-specs.html">passport photo spec list</a> keeps the per-country values, each with its source and verification date. Cropping our 1600 × 1200 test photograph to 4:5 and resizing to exactly 600 × 750, the JPEG fit 50KB at <strong>quality 88 — 48.1 KB</strong>. At that pixel count the budget is about 0.89 bits per pixel, which a photograph tolerates well.</p>
-        <p>So the honest sequence for form photos is not "compress harder" — it is "crop to the demanded aspect ratio, resize to the demanded pixel count, and let quality do the last step". The <a href="./resize-image-for-passport-photo.html">passport photo workflow</a> covers the crop; the preset below then lands the bytes.</p>
-        <p><a class="primary-button" href="./?target=50&amp;format=jpeg#tool">Open the 50KB preset</a></p>
+        <p>So the honest sequence for form photos is not "compress harder" — it is "crop to the demanded aspect ratio, resize to the demanded pixel count, and let quality do the last step". The <a href="./resize-image-for-passport-photo.html">passport photo workflow</a> covers the crop; the compressor on this page then lands the bytes.</p>
+        <p><a class="primary-button" href="#compress-50kb-tool">Compress to 50 KB now</a></p>
       </section>
 
       <section aria-labelledby="png-title">
@@ -175,9 +195,11 @@
         <details><summary>Are my images uploaded?</summary><p>No. Compression runs locally in your browser with the canvas API — your files are never transmitted to a server.</p></details>
       </section>
 
+      <div class="related"><h2>Related tools</h2><div class="related-grid"><a href="./compress-image.html"><strong>Compress an image</strong><span>The general workflow: dimensions, quality, format, verification</span></a><a href="./compress-image-to-100kb.html"><strong>Compress to 100 KB</strong><span>What the roomier budget buys per image type</span></a><a href="./batch-compress.html"><strong>Batch compress</strong><span>One setup for a whole queue, ZIP download</span></a><a href="./image-size-checker.html"><strong>Check image size</strong><span>Verify dimensions and bytes before you submit</span></a></div></div>
+
       <section class="guide-cta-band">
         <h2>Hit the 50KB target now</h2>
-        <p>The preset opens the compressor with the 50KB target and JPG output already set. Everything runs locally in your browser.</p>
+        <p>The preset opens the full compressor with the 50KB target and JPG output already set. Everything runs locally in your browser.</p>
         <a class="primary-button" href="./?target=50&amp;format=jpeg#tool">Open the 50KB preset</a>
         <div class="guide-related"><strong>Keep reading</strong><a href="./compress-image-to-100kb.html">Compress to 100KB</a><a href="./image-file-size-guide.html">Image file size guide</a><a href="./passport-photo-specs.html">Passport photo specs</a><a href="./resize-image-for-passport-photo.html">Passport photo workflow</a></div>
       </section>

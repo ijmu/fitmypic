@@ -32,7 +32,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: Inter, "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   min-width: 320px;
@@ -820,8 +820,8 @@ body { overflow-x: clip; }
   --surface: #ffffff;
   --surface-soft: #f6f6f7;
   --ink: #213547;
-  --ink-2: rgba(60, 60, 67, 0.78);
-  --ink-3: rgba(60, 60, 67, 0.56);
+  --ink-2: rgba(60, 60, 67, 0.82);
+  --ink-3: rgba(60, 60, 67, 0.68);
   --line: #e2e2e3;
   --line-strong: #d9d9db;
   --accent-soft: rgba(63, 99, 196, 0.10);
@@ -853,8 +853,8 @@ h1, h2, h3 { letter-spacing: -0.015em; }
     --surface: #1f1f23;
     --surface-soft: #161618;
     --ink: rgba(255, 255, 245, 0.86);
-    --ink-2: rgba(235, 235, 245, 0.6);
-    --ink-3: rgba(235, 235, 245, 0.38);
+    --ink-2: rgba(235, 235, 245, 0.66);
+    --ink-3: rgba(235, 235, 245, 0.55);
     --line: #2e2e32;
     --line-strong: #3a3a3f;
     --accent-soft: rgba(103, 141, 224, 0.16);
@@ -870,13 +870,13 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 /* html-level theme override (manual toggle, VitePress pattern) */
 html.dark {
   --bg: #1b1b1f; --surface: #1f1f23; --surface-soft: #161618;
-  --ink: rgba(255, 255, 245, 0.86); --ink-2: rgba(235, 235, 245, 0.6); --ink-3: rgba(235, 235, 245, 0.38);
+  --ink: rgba(255, 255, 245, 0.86); --ink-2: rgba(235, 235, 245, 0.66); --ink-3: rgba(235, 235, 245, 0.55);
   --line: #2e2e32; --line-strong: #3a3a3f;
   --dark: #1b1b1f;
 }
 html.light {
   --bg: #ffffff; --surface: #ffffff; --surface-soft: #f6f6f7;
-  --ink: #213547; --ink-2: rgba(60, 60, 67, 0.78); --ink-3: rgba(60, 60, 67, 0.56);
+  --ink: #213547; --ink-2: rgba(60, 60, 67, 0.82); --ink-3: rgba(60, 60, 67, 0.68);
   --line: #e2e2e3; --line-strong: #d9d9db;
   --dark: #17181c;
 }
@@ -887,3 +887,119 @@ html.light {
 .meta-summary { margin: 0 0 8px; font-weight: 600; font-size: 0.92rem; }
 .meta-fields { margin: 0 0 8px; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-2); display: grid; gap: 2px; }
 .meta-fields b { color: var(--ink); font-weight: 600; }
+
+/* ============================================================
+   UI optimization layer — 2026-12-09
+   Mobile-first touch targets, embedded-tool layout, slider
+   usability, label nowrap guards. Style-only: no tool logic.
+   ============================================================ */
+
+/* --- Touch targets: every interactive control ≥44px tall --- */
+input[type="text"], input[type="number"], input[type="email"], select { min-height: 44px; }
+input[type="color"] { height: 44px; }
+.primary-button, .actions button,
+.transparent-actions button, .preset-actions button,
+.webp-controls button:not(.try-sample) { min-height: 48px; }
+.try-sample, .sample-action { min-height: 44px; }
+.text-action { min-height: 44px; padding: 10px 12px; }
+.preview-tabs button, .segmented-control .segment { min-height: 44px; }
+.preset { min-height: 44px; }
+.icon-action { height: 44px; }
+.theme-toggle { width: 44px; height: 44px; }
+.topbar nav a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 10px; }
+summary { min-height: 44px; }
+.check-row { min-height: 44px; }
+input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
+.guide-related a { display: inline-flex; align-items: center; min-height: 44px; }
+.cta-band a.btn { display: inline-flex; align-items: center; min-height: 48px; }
+
+/* --- Range sliders: 44px grab area, thumb a thumb can hit --- */
+input[type="range"] { height: 44px; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--line-strong); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 26px; height: 26px; margin-top: -10px;
+  border-radius: 50%; background: var(--accent);
+  border: 2px solid var(--surface); box-shadow: var(--shadow-sm);
+}
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: var(--line-strong); }
+input[type="range"]::-moz-range-thumb {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--surface); box-shadow: var(--shadow-sm);
+}
+.range-line output {
+  min-width: 48px; padding: 4px 8px; text-align: center;
+  border: 1px solid var(--accent-line); border-radius: 8px; background: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Labels and pills never wrap vertically --- */
+.pill, .hp-badge, .local-note, .hp-chips li, .tool-link > span,
+.guide-related a, .cta-band a.btn, .eyebrow { white-space: nowrap; }
+.eyebrow { overflow: hidden; text-overflow: ellipsis; }
+
+/* --- Embedded tool (compress pages): ct-* layout --- */
+.tool-embed {
+  margin: 28px 0 36px; padding: 22px;
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--surface); box-shadow: var(--shadow-md);
+}
+.tool-embed > h2 { margin: 0 0 16px; font-size: 1.3rem; letter-spacing: -0.015em; }
+.ct-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.ct-controls { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.ct-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ct-preview { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.ct-preview img {
+  width: 100%; height: auto; max-height: 420px; object-fit: contain;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft);
+}
+.ct-preview .transparent-metrics { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tool-embed .transparent-actions button { flex: 1 1 auto; }
+@media (max-width: 900px) {
+  .ct-grid { grid-template-columns: 1fr; }
+  .tool-embed { padding: 16px; }
+}
+@media (max-width: 420px) {
+  .ct-fields { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tool-embed .transparent-actions button { flex-basis: 100%; }
+}
+
+/* --- Decision table rows authored with ARIA roles (50KB page) --- */
+.decision-table > div[role="row"] {
+  display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 16px;
+  padding: 16px 22px; background: var(--surface); align-items: start;
+}
+.decision-table > div[role="row"] + div[role="row"] { border-top: 1px solid var(--line); }
+.decision-table > div[role="row"] strong { font-weight: 750; }
+.decision-table > div[role="row"] span { color: var(--ink-2); font-size: 0.92rem; }
+@media (max-width: 620px) {
+  .decision-table > div[role="row"] { grid-template-columns: 1fr; gap: 4px; padding: 14px 16px; }
+}
+
+/* --- Numbered steps (tool pages) --- */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px; padding: 0; list-style: none; counter-reset: step; }
+.steps li {
+  counter-increment: step; position: relative;
+  padding: 18px 16px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft);
+}
+.steps li::before {
+  content: counter(step); display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; margin-bottom: 10px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 0.85rem; font-weight: 800;
+}
+.steps strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
+.steps span { color: var(--ink-2); font-size: 0.88rem; line-height: 1.55; }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+/* --- Mobile tool stacking: result reachable without a long scroll --- */
+@media (max-width: 620px) {
+  .task-preview-stage, .transparent-stage, .preview-stage { min-height: 260px; padding: 14px; }
+  .task-preview-stage canvas, .transparent-stage canvas, .preview-stage canvas { max-height: 320px; }
+  .transparent-actions button, .preset-actions button { flex: 1 1 auto; }
+  .preview-toolbar { gap: 8px; }
+  .preview-instruction { flex-basis: 100%; }
+  .dropzone, .preset-dropzone, .transparent-dropzone { padding: 24px 14px; }
+  .control-section, .preset-settings, .transparent-settings { padding: 14px; }
+  .tool-grid, .preset-tool-grid, .transparent-grid { gap: 16px; }
+}

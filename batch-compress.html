@@ -24,6 +24,9 @@
     <meta property="og:description" content="Batch-compress or resize JPG, PNG, and WebP files locally in your browser and download everything as one ZIP. No upload, no account." />
     <meta property="og:url" content="https://www.fitmypic.com/batch-compress.html" />
     <meta property="og:image" content="https://www.fitmypic.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FitMyPic — batch compress and resize images locally, ZIP download" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Batch Image Compressor & Resizer — Free & Private | FitMyPic" />
     <meta name="twitter:description" content="Batch-compress or resize JPG, PNG, and WebP files locally in your browser and download everything as one ZIP. No upload, no account." />
@@ -38,7 +41,16 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-fit.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic Batch Compressor", "url": "https://www.fitmypic.com/batch-compress.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based batch compressor and resizer for JPG, PNG, and WebP files with ZIP download and fully local processing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Batch compression", "Batch resizing with ratio lock", "JPG, PNG, and WebP output", "ZIP download", "Sequential processing to protect device memory", "Local browser processing"], "dateModified": "2026-12-08"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic Batch Compressor", "url": "https://www.fitmypic.com/batch-compress.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based batch compressor and resizer for JPG, PNG, and WebP files with ZIP download and fully local processing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Batch compression", "Batch resizing with ratio lock", "JPG, PNG, and WebP output", "ZIP download", "Sequential processing to protect device memory", "Local browser processing"], "dateModified": "2026-12-09"}
+    </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"HowTo","name":"Batch compress images in four steps","description":"Compress or resize a queue of JPG, PNG, and WebP images locally and download the measured results as one ZIP.","totalTime":"PT2M","step":[{"@type":"HowToStep","position":1,"name":"Add your images","text":"Choose or drop several JPG, PNG, or WebP files. They join the queue on this device; nothing is uploaded."},{"@type":"HowToStep","position":2,"name":"Set format, quality, and max width","text":"Pick JPG for photographs at the default 82% quality, and cap max width to the destination (1600 px for web use). Use PNG for screenshots and transparency."},{"@type":"HowToStep","position":3,"name":"Convert the batch","text":"Files are decoded, resized, and re-encoded one at a time so peak memory stays at one image. Every result is measured, and skipped files state their reason."},{"@type":"HowToStep","position":4,"name":"Download the ZIP","text":"Download all measured results as a single ZIP, or save individual files. Output carries no EXIF metadata."}]}
+    </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many images can I process at once?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed count limit; the queue is bounded by memory. Fifty to a hundred typical photos is comfortable. Very large sets work better in groups, because the finished ZIP is held in memory until you download it."}},{"@type":"Question","name":"Why did one file get skipped?","acceptedAnswer":{"@type":"Answer","text":"The results list states the reason per file: undecodable data, a source over the device pixel budget (24 MP on low-memory devices, 48 MP otherwise), or an output that would exceed the limits. Skipped files never stop the rest of the queue."}},{"@type":"Question","name":"Does batch output keep EXIF or location data?","acceptedAnswer":{"@type":"Answer","text":"No. Every output is re-encoded from decoded pixels, so EXIF, GPS, and camera metadata are absent by construction."}},{"@type":"Question","name":"Which settings should a photo batch use?","acceptedAnswer":{"@type":"Answer","text":"JPG at the default 82% with a max width matched to the destination (1600 px for web use) is the measured sweet spot: our benchmark photo at q85 was 270.2 KB with SSIM 0.892, while q95 cost 952.8 KB for no similarity gain. Use PNG only for screenshots, documents, and transparency."}}]}
+    </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fitmypic.com/"},{"@type":"ListItem","position":2,"name":"Batch compress","item":"https://www.fitmypic.com/batch-compress.html"}]}
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
     <script>
@@ -50,7 +62,7 @@
     <style>
       .batch-page { max-width: 1180px; margin: 0 auto; padding: 32px 5vw 64px; }
       .batch-intro { max-width: 760px; margin-bottom: 28px; }
-      .batch-intro h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.01em; margin-bottom: 10px; }
+      .batch-intro h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 10px; }
       .batch-intro p { color: var(--ink-2); font-size: 0.98rem; }
       .batch-queue { display: grid; gap: 8px; font-size: 0.88rem; }
       .batch-queue-row { display: flex; align-items: center; gap: 10px; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); }
@@ -59,7 +71,7 @@
       .batch-queue-row span { color: var(--ink-2); font-size: 0.8rem; }
       .batch-queue-row.is-processing { border-color: var(--accent); }
       .batch-queue-row.is-done { opacity: 0.72; }
-      .file-remove { background: none; border: none; color: var(--ink-2); cursor: pointer; font-size: 1rem; line-height: 1; padding: 4px; }
+      .file-remove { background: none; border: none; color: var(--ink-2); cursor: pointer; font-size: 1.1rem; line-height: 1; width: 44px; height: 44px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; }
       .file-remove:hover { color: var(--ink); }
       .batch-results { display: grid; gap: 10px; }
       .batch-result-row { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); flex-wrap: wrap; }
@@ -67,7 +79,7 @@
       .batch-result-row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .batch-result-row span { color: var(--ink-2); font-size: 0.84rem; }
       .batch-result-row .secondary-button { margin-left: auto; }
-      .secondary-button { background: none; border: 1px solid var(--line-strong); color: var(--ink); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+      .secondary-button { background: none; border: 1px solid var(--line-strong); color: var(--ink); border-radius: 999px; padding: 8px 16px; min-height: 44px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
       .secondary-button:hover { border-color: var(--accent); }
       @media (max-width: 900px) { .tool-grid { grid-template-columns: 1fr; } }
     </style>
@@ -83,7 +95,7 @@
       <section class="batch-intro" aria-labelledby="batch-title">
         <p class="eyebrow">Batch tool</p>
         <h1 id="batch-title">Compress or resize a whole batch — privately, in your browser</h1>
-        <p class="page-meta">By the <a href="./about.html">FitMyPic Editorial Team</a> · Last reviewed: 8 December 2026</p>
+        <p class="page-meta">By the <a href="./about.html">FitMyPic Editorial Team</a> · Last reviewed: 9 December 2026</p>
         <p>Choose one folder's worth of JPG, PNG, or WebP files. Each image is processed one at a time so your device never runs out of memory, every result is measured, and the whole set downloads as a single ZIP. Nothing is uploaded.</p>
       </section>
 
@@ -101,7 +113,7 @@
             <div class="settings-grid" aria-label="Batch output settings">
               <label>Format<select id="batchFormat"><option value="image/jpeg" selected>JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
               <label>Quality<input id="batchQuality" type="range" min="0.35" max="1" step="0.05" value="0.82" /><output id="batchQualityValue">82%</output></label>
-              <label>Max width (px)<input id="batchMaxWidth" type="number" min="1" step="1" placeholder="Original" /><span class="field-help">Larger images are scaled down, height follows the ratio</span></label>
+              <label>Max width (px)<input id="batchMaxWidth" type="number" min="1" step="1" placeholder="Original" inputmode="numeric" /><span class="field-help">Larger images are scaled down, height follows the ratio</span></label>
             </div>
             <p class="field-help">PNG is lossless, so the quality slider does not apply to it.</p>
           </div>
@@ -129,11 +141,21 @@
         </section>
       </div>
 
+      <section style="margin-top: 40px;" aria-labelledby="batch-steps">
+        <h2 id="batch-steps">Batch in four steps</h2>
+        <ol class="steps">
+          <li><strong>Add your images</strong><span>Choose or drop several JPG, PNG, or WebP files. They join the queue on this device; nothing is uploaded.</span></li>
+          <li><strong>Set format, quality, width</strong><span>JPG at the default 82% suits photographs; cap max width to the destination (1600 px for web). PNG for screenshots and transparency.</span></li>
+          <li><strong>Convert the batch</strong><span>Files run one at a time so peak memory stays at one image. Every result is measured; skipped files state their reason.</span></li>
+          <li><strong>Download the ZIP</strong><span>Save the whole set as one ZIP or take individual files. Output carries no EXIF metadata.</span></li>
+        </ol>
+      </section>
+
       <section class="batch-intro" style="margin-top: 40px;" aria-labelledby="batch-how">
         <h2 id="batch-how">How the batch runs</h2>
         <p>Files are decoded, resized, and re-encoded strictly one at a time, and the same device-memory pixel limits as the single-image tool apply. Intermediate canvases are released after each file. Because output is re-encoded from pixels, exported files never contain EXIF metadata. ZIP archives are stored without extra compression — JPG, PNG, and WebP are already compressed.</p>
         <figure>
-          <img src="./assets/diagram-batch-memory.svg" width="760" height="190" alt="Diagram showing batch processing decoding, encoding, and releasing one image at a time instead of holding all decoded images in memory" />
+          <img src="./assets/diagram-batch-memory.svg" width="760" height="190" loading="lazy" decoding="async" alt="Diagram showing batch processing decoding, encoding, and releasing one image at a time instead of holding all decoded images in memory" />
           <figcaption>Sequential processing keeps peak memory at one decoded image, whatever the queue length.</figcaption>
         </figure>
       </section>
@@ -153,6 +175,8 @@
         <details><summary>Does batch output keep EXIF or location data?</summary><p>No. Every output is re-encoded from decoded pixels, so EXIF, GPS, and camera metadata are absent by construction — the same property the <a href="./image-metadata-viewer.html">metadata viewer</a> lets you verify on the result.</p></details>
         <details><summary>Which settings should a photo batch use?</summary><p>JPG at the default 82% with a max width matched to the destination (1600 px for web use) is the measured sweet spot: our benchmark photo at q85 was 270.2 KB with SSIM 0.892, while q95 cost 952.8 KB for no similarity gain. Use PNG only for screenshots, documents, and transparency.</p></details>
       </section>
+
+      <div class="related"><h2>Related tools</h2><div class="related-grid"><a href="./compress-image.html"><strong>Compress an image</strong><span>Single-file workflow with quality and target controls</span></a><a href="./compress-image-to-50kb.html"><strong>Compress to 50 KB</strong><span>Per-file target search for tight form caps</span></a><a href="./compress-image-to-100kb.html"><strong>Compress to 100 KB</strong><span>The roomier upload-form limit, measured</span></a><a href="./image-metadata-viewer.html"><strong>View image metadata</strong><span>Verify EXIF is gone from your batch output</span></a></div></div>
     </main>
 
     <footer class="site-footer">

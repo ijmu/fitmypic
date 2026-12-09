@@ -24,6 +24,9 @@
     <meta property="og:description" content="Remove solid or near-solid backgrounds and resize or compress JPG, PNG, and WebP files — privately, in your browser. No upload, no account." />
     <meta property="og:url" content="https://www.fitmypic.com/" />
     <meta property="og:image" content="https://www.fitmypic.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FitMyPic — free browser-local image resizer, compressor, and background remover" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Free Background Remover &amp; Image Resizer Online | FitMyPic" />
     <meta name="twitter:description" content="Remove solid or near-solid backgrounds and resize or compress JPG, PNG, and WebP files — privately, in your browser. No upload, no account." />
@@ -39,10 +42,13 @@
     <link rel="stylesheet" href="./identity-fit.css" />
     <link rel="stylesheet" href="./homepage.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic", "url": "https://www.fitmypic.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based background remover, image resizer, and compressor.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Solid background removal", "Transparent PNG export", "Solid background replacement (white, black, or custom color)", "High-quality image resizing", "Image compression to target KB", "Centered crop ratios", "Rotate and flip controls", "JPG, PNG, and WebP conversion", "Original and result comparison", "Measured output file size", "Social media size presets", "Local browser processing"], "dateModified": "2026-12-08"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic", "url": "https://www.fitmypic.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based background remover, image resizer, and compressor.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Solid background removal", "Transparent PNG export", "Solid background replacement (white, black, or custom color)", "High-quality image resizing", "Image compression to target KB", "Centered crop ratios", "Rotate and flip controls", "JPG, PNG, and WebP conversion", "Original and result comparison", "Measured output file size", "Social media size presets", "Local browser processing"], "dateModified": "2026-12-09"}
     </script>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my images uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Background removal, resizing, compression, and previews run locally in your browser. Your files are not sent to a FitMyPic server."}},{"@type":"Question","name":"What kinds of backgrounds can be removed?","acceptedAnswer":{"@type":"Answer","text":"Solid and near-solid backgrounds work best. Detailed or busy scenes may need a dedicated AI editor."}},{"@type":"Question","name":"Can I hit an exact file-size limit?","acceptedAnswer":{"@type":"Answer","text":"For JPG and WebP, FitMyPic searches for the closest measured result. Exact bytes cannot be guaranteed because image content affects compression."}},{"@type":"Question","name":"Which format should I export?","acceptedAnswer":{"@type":"Answer","text":"Use PNG for transparency and sharp graphics, JPG for broadly compatible photos, or WebP for modern web delivery. The measured output size is shown before download."}}]}
+      {"@context":"https://schema.org","@type":"HowTo","name":"Resize and compress an image without uploading it","description":"Use FitMyPic's browser-local tool to resize or compress a JPG, PNG, or WebP image and download the measured result.","totalTime":"PT1M","step":[{"@type":"HowToStep","position":1,"name":"Choose an image","text":"Pick or drop a JPG, PNG, or WebP file. Processing happens on your device; nothing is uploaded."},{"@type":"HowToStep","position":2,"name":"Adjust size and quality","text":"Set the output dimensions, format, and quality — or enter a target size in KB and let the search find the closest measured result."},{"@type":"HowToStep","position":3,"name":"Download the measured result","text":"Compare the result against the original, check the measured output size, and download the file."}]}
+    </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my images uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Background removal, resizing, compression, and previews run locally in your browser. Your files are not sent to a FitMyPic server."}},{"@type":"Question","name":"What kinds of backgrounds can be removed?","acceptedAnswer":{"@type":"Answer","text":"Solid and near-solid backgrounds work best. Detailed or busy scenes may need a dedicated AI editor."}},{"@type":"Question","name":"Can I hit an exact file-size limit?","acceptedAnswer":{"@type":"Answer","text":"For JPG and WebP, FitMyPic searches for the closest measured result. Exact bytes cannot be guaranteed because image content affects compression."}},{"@type":"Question","name":"Which format should I export?","acceptedAnswer":{"@type":"Answer","text":"Use PNG for transparency and sharp graphics, JPG for broadly compatible photos, or WebP for modern web delivery. The measured output size is shown before download."}},{"@type":"Question","name":"What quality setting should I use?","acceptedAnswer":{"@type":"Answer","text":"For photographs, quality 75–85 is the efficient band. In our benchmark a 1920×1000 photo measured 141.2 KB at quality 75 and 270.2 KB at quality 85, while quality 95 cost 952.8 KB with no similarity gain. The tools default to the low eighties for that reason."}},{"@type":"Question","name":"Can I compress many images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. The batch compressor applies one format, quality, and max-width setup to a whole queue of images, processes them one at a time to protect device memory, and downloads the measured results as a single ZIP — still fully local."}}]}
     </script>
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
     <script>
@@ -63,8 +69,17 @@
       <section class="hp-hero hp-hero-compact" aria-labelledby="page-title">
         <div class="hp-hero-inner">
           <p class="hp-badge">Local image workspace</p>
-          <h1 id="page-title">Edit images <em>without uploading them.</em></h1>
+          <h1 id="page-title">Resize &amp; compress images <em>without uploading them.</em></h1>
           <p class="hp-lead">Remove solid backgrounds, resize, crop, compress, and export JPG, PNG, or WebP in your browser.</p>
+          <div class="hp-cta-row">
+            <a class="primary-button hp-cta-primary" href="#tool">Choose an image — free</a>
+            <a class="hp-cta-secondary" href="./batch-compress.html">Batch compress a whole set &rarr;</a>
+          </div>
+          <ol class="hp-steps" aria-label="How it works">
+            <li><b>1</b> Choose an image</li>
+            <li><b>2</b> Adjust size &amp; quality</li>
+            <li><b>3</b> Download the measured result</li>
+          </ol>
           <ul class="hp-chips" aria-label="Service highlights">
             <li>Local processing</li>
             <li>No account</li>
@@ -253,6 +268,8 @@
             <a class="tool-link" href="./batch-compress.html"><span>Batch</span><strong>Batch compress &amp; resize</strong><small>Apply one setup to several images.</small></a>
             <a class="tool-link" href="./compress-image.html"><span>Compress</span><strong>Compress an image</strong><small>Reduce a JPG, PNG, or WebP file.</small></a>
             <a class="tool-link" href="./compress-image-to-50kb.html"><span>Target</span><strong>Compress near 50 KB</strong><small>Find the closest measured result to a 50 KB target.</small></a>
+            <a class="tool-link" href="./compress-image-to-100kb.html"><span>Target</span><strong>Compress near 100 KB</strong><small>The roomier upload-form limit, with measured settings per image type.</small></a>
+            <a class="tool-link" href="./resize-image-to-1024x1024.html"><span>Square</span><strong>Resize to 1024 × 1024</strong><small>Exact square output for avatars, listings, and AI image inputs.</small></a>
             <a class="tool-link" href="./image-size-checker.html"><span>Inspect</span><strong>Check image size</strong><small>Read dimensions and file size without uploading.</small></a>
             <a class="tool-link" href="./image-metadata-viewer.html"><span>Metadata</span><strong>View image metadata</strong><small>Inspect available EXIF details locally.</small></a>
             <a class="tool-link" href="./remove-background-from-image.html"><span>Background</span><strong>Remove a solid background</strong><small>Create transparency or add a solid color.</small></a>
@@ -271,10 +288,10 @@
           <div class="section-head compact-head"><p class="eyebrow">Measured, not promised</p><h2 id="measured-title">What the numbers on this page mean</h2></div>
           <p>FitMyPic's tools report the size of the file they actually produced, measured from the encoded bytes — never an estimate from the quality slider. That distinction matters because quality settings do not map to sizes the way intuition suggests. In our benchmark corpus (six images, measured October 2026), a 1920×1000 photo encoded as JPG cost 141.2 KB at quality 75, 270.2 KB at quality 85, and 952.8 KB at quality 95, while structural similarity moved from 0.888 to 0.892 and then stopped improving. The last ten quality points tripled the file for a change no viewer can see. It is why the tools default to the low eighties and why the target-size search — which binary-searches quality until the measured output fits your limit — finds smaller files than manual slider guessing.</p>
           <figure>
-            <img src="./assets/chart-jpeg-quality.svg" width="760" height="330" alt="Chart of measured JPEG file size and similarity across quality settings for a photo and a screenshot" />
+            <img src="./assets/chart-jpeg-quality.svg" width="760" height="330" loading="lazy" decoding="async" alt="Chart of measured JPEG file size and similarity across quality settings for a photo and a screenshot" />
             <figcaption>Measured: photo size explodes past q90 while similarity flatlines; screenshot quality barely moves at any setting, which is why screenshots belong in PNG.</figcaption>
           </figure>
-          <p>Resizing follows the same evidence-first rule. Reducing an image is not one operation: our downscale study measured SSIM 0.645 for nearest-neighbour against 0.978 for bicubic on a 2000→500 px reduction, so the tools downscale progressively with high-quality smoothing instead of in a single crude step. Background removal is deliberately narrower in scope: it keys out solid and near-solid colours with edge-connected flood fill, tolerance, and feathering — the right tool for product shots and logos on flat backdrops, and honestly not a substitute for AI matting on hair or busy scenes. For format conversion and transparency work beyond that, our sister site <a href="https://www.pngtoolbox.com/">PNGToolbox</a> covers WebP/PNG conversion in depth; FitMyPic stays focused on dimensions and bytes. Every claim in the guides links back to the published benchmark data, and the <a href="./image-output-testing.html">testing method page</a> documents how output is verified before release.</p>
+          <p>Resizing follows the same evidence-first rule. Reducing an image is not one operation: our downscale study measured SSIM 0.645 for nearest-neighbour against 0.978 for bicubic on a 2000→500 px reduction, so the tools downscale progressively with high-quality smoothing instead of in a single crude step. Background removal is deliberately narrower in scope: it keys out solid and near-solid colours with edge-connected flood fill, tolerance, and feathering — the right tool for product shots and logos on flat backdrops, and honestly not a substitute for AI matting on hair or busy scenes. For format conversion and transparency work beyond that, our sister site <a href="https://www.pngtoolbox.com/">PNGToolbox</a> covers WebP/PNG conversion in depth; FitMyPic stays focused on dimensions and bytes. Every claim in the guides links back to the published benchmark data, and the <a href="./image-output-testing.html">testing method page</a> documents how output is verified before release. When a form enforces a hard kilobyte cap instead of a quality preference, the <a href="./compress-image-to-50kb.html">50KB target guide</a> and the <a href="./compress-image-to-100kb.html">100KB target guide</a> show what each budget buys per image type, and the <a href="./batch-compress.html">batch compressor</a> applies the same measured settings to a whole queue at once.</p>
         </div>
       </section>
 
@@ -298,6 +315,8 @@
             <details><summary>What kinds of backgrounds can be removed?</summary><p>Solid and near-solid backgrounds work best. Detailed or busy scenes may need a dedicated AI editor.</p></details>
             <details><summary>Can I hit an exact file-size limit?</summary><p>For JPG and WebP, FitMyPic searches for the closest measured result. Exact bytes cannot be guaranteed because image content affects compression.</p></details>
             <details><summary>Which format should I export?</summary><p>Use PNG for transparency and sharp graphics, JPG for broadly compatible photos, or WebP for modern web delivery. The measured output size is shown before download.</p></details>
+            <details><summary>What quality setting should I use?</summary><p>For photographs, quality 75–85 is the efficient band. In our benchmark a 1920×1000 photo measured 141.2 KB at quality 75 and 270.2 KB at quality 85, while quality 95 cost 952.8 KB with no similarity gain. The tools default to the low eighties for that reason — see the <a href="./jpeg-quality-benchmark.html">measured JPEG benchmark</a>.</p></details>
+            <details><summary>Can I compress many images at once?</summary><p>Yes. The <a href="./batch-compress.html">batch compressor</a> applies one format, quality, and max-width setup to a whole queue of images, processes them one at a time to protect device memory, and downloads the measured results as a single ZIP — still fully local.</p></details>
           </div>
         </div>
       </section>

@@ -125,9 +125,12 @@ function initStickyBar(): void {
       .map((s) => document.querySelector<HTMLButtonElement>(s))
       .filter((b): b is HTMLButtonElement => Boolean(b && !b.disabled && !b.hidden));
     target = zip && !zip.hidden ? zip : candidates[0] ?? null;
-    if (!target) { bar.hidden = true; return; }
-    btn.textContent = target.textContent?.trim() || "Download";
-    bar.hidden = false;
+    if (!target) { if (!bar.hidden) bar.hidden = true; return; }
+    // Guard every write: this refresh runs from a body-wide MutationObserver,
+    // so an unconditional textContent/hidden write re-triggers itself forever.
+    const label = target.textContent?.trim() || "Download";
+    if (btn.textContent !== label) btn.textContent = label;
+    if (bar.hidden) bar.hidden = false;
   };
   new MutationObserver(refresh).observe(document.body, { subtree: true, attributes: true, childList: true, attributeFilter: ["hidden", "disabled"] });
   refresh();

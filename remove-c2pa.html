@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",functionality_storage:"granted",security_storage:"granted",wait_for_update:2000});window.gtag("set","ads_data_redaction",true);</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1f" />
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
+    <title>Remove C2PA from JPG &amp; PNG — Free &amp; Local | FitMyPic</title>
+    <meta
+      name="description"
+      content="Check a JPEG or PNG for C2PA Content Credentials and remove the manifest in your browser. Byte-level removal keeps pixels and dimensions identical — no upload, no account."
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://www.fitmypic.com/remove-c2pa.html" />
+    <link rel="alternate" hreflang="en" href="https://www.fitmypic.com/remove-c2pa.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.fitmypic.com/remove-c2pa.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FitMyPic" />
+    <meta property="og:title" content="Remove C2PA Content Credentials — JPG &amp; PNG, No Upload" />
+    <meta property="og:description" content="Detect C2PA manifests in JPEG APP11 segments and PNG caBX chunks, strip them locally, and verify the cleaned file by re-scanning and decoding it." />
+    <meta property="og:url" content="https://www.fitmypic.com/remove-c2pa.html" />
+    <meta property="og:image" content="https://www.fitmypic.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./identity-fit.css" />
+    <style>
+      .meta-page { max-width: 1180px; margin: 0 auto; padding: 32px 5vw 64px; }
+      .meta-tool-grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; margin-top: 20px; }
+      .meta-fields strong { color: var(--ink); font-weight: 600; margin-right: 8px; }
+      .meta-fields li { list-style: none; border-bottom: 1px solid var(--line); padding: 6px 0; }
+      .meta-note { font-size: 0.88rem; color: var(--ink-2); }
+      .meta-guide { max-width: 760px; margin-top: 48px; }
+      .meta-guide h2 { margin-top: 28px; }
+      .c2pa-verdict { font-weight: 600; }
+      .c2pa-verdict.found { color: #b3261e; }
+      .c2pa-verdict.clean { color: #1e7d32; }
+      .c2pa-previews { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+      .c2pa-previews figure { margin: 0; }
+      .c2pa-previews img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+      .c2pa-previews figcaption { font-size: 0.85rem; margin-top: 4px; }
+      @media (max-width: 900px) { .meta-tool-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 640px) { .c2pa-previews { grid-template-columns: 1fr; } }
+    </style>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "FitMyPic C2PA Remover", "url": "https://www.fitmypic.com/remove-c2pa.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser tool that detects C2PA Content Credentials in JPEG and PNG files and removes the manifest with a byte-level edit, then verifies the output by re-scanning and decoding it.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["C2PA detection in JPEG APP11 JUMBF segments", "C2PA detection in PNG caBX chunks", "Lossless byte-level removal", "Before/after comparison table", "Output verification", "Local browser processing"], "dateModified": "2026-12-11"}
+    </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fitmypic.com/"},{"@type":"ListItem","position":2,"name":"Remove C2PA Content Credentials","item":"https://www.fitmypic.com/remove-c2pa.html"}]}
+    </script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are C2PA Content Credentials?", "acceptedAnswer": {"@type": "Answer", "text": "Content Credentials are a signed provenance record defined by the C2PA standard. The manifest is embedded in the image file and can state which camera or AI model created it and what edits followed. Viewers that support the standard can display that history."}}, {"@type": "Question", "name": "Will removing C2PA reduce my image quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. The manifest is stored in container blocks separate from the compressed image data. Removing those blocks copies the image data byte-for-byte, so the decoded pixels are identical and no re-encoding takes place."}}, {"@type": "Question", "name": "Is my image uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is parsed, edited, and verified entirely in your browser. Nothing about the image leaves your device."}}, {"@type": "Question", "name": "How is the cleaned file verified?", "acceptedAnswer": {"@type": "Answer", "text": "After removal, the tool parses the output again to confirm no C2PA blocks remain, then decodes it and compares the dimensions with the original. Both results appear in the before/after table."}}, {"@type": "Question", "name": "Can I strip Content Credentials from any image?", "acceptedAnswer": {"@type": "Answer", "text": "Use this on images you own — your own AI-generated work, your camera files, your assets. Provenance records matter in news and evidence contexts, so leave them in place on files that are not yours to modify."}}]}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-XDE7CN1DH1");
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <nav aria-label="Primary navigation"><a href="./#tool">Tools</a><a href="./batch-compress.html">Batch compress</a><a href="./guides.html">Guides</a><a href="./jpeg-quality-benchmark.html">JPEG benchmark</a><a href="./about.html">About</a></nav>
+      <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <main class="meta-page">
+      <section aria-labelledby="page-title">
+        <p class="eyebrow">Privacy tool</p>
+        <h1 id="page-title">Remove C2PA Content Credentials — keep the picture, drop the provenance record</h1>
+        <p class="page-meta">By the <a href="./about.html">FitMyPic Editorial Team</a> · Last reviewed: 11 December 2026</p>
+        <p>AI generators, newer cameras, and editing apps increasingly attach a C2PA manifest to the images they produce: a signed record of where the file came from and what was done to it. It rides inside the file, next to the pixels rather than in them. When the image is yours and you would rather share it without that record attached, drop it below — the tool finds the manifest blocks, removes them, and then proves the cleaned file is sound before offering the download.</p>
+      </section>
+
+      <div class="meta-tool-grid" id="tool">
+        <aside class="control-panel">
+          <div id="c2paDropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop a JPEG or PNG file">
+            <input id="c2paFile" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" />
+            <div class="drop-icon">+</div>
+            <p>Choose a JPG or PNG</p>
+            <span>drop it here · nothing is uploaded</span>
+          </div>
+          <button id="c2paSample" type="button" class="secondary-button">Try the sample</button>
+          <button id="c2paDownload" type="button" class="primary-button" hidden>Download cleaned file</button>
+          <div id="c2paStatus" class="status" role="status">Drop a JPEG or PNG to check it for Content Credentials.</div>
+        </aside>
+
+        <section id="c2paResult" aria-label="C2PA report" hidden>
+          <p id="c2paVerdict" class="c2pa-verdict"></p>
+          <figure class="data-table"><table><caption>Before and after, measured from the file bytes</caption><thead><tr><th scope="col">Property</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody id="c2paTableBody"></tbody></table></figure>
+          <h3>What was found</h3>
+          <ul id="c2paFindings" class="meta-fields"></ul>
+          <div class="c2pa-previews">
+            <figure><img id="c2paPreviewBefore" alt="Original image preview" /><figcaption>Original</figcaption></figure>
+            <figure><img id="c2paPreviewAfter" alt="Cleaned image preview" /><figcaption>After removal — identical pixels</figcaption></figure>
+          </div>
+        </section>
+      </div>
+
+      <section class="meta-guide" aria-labelledby="how-title">
+        <div class="section-head">
+          <p class="eyebrow">How removal works</p>
+          <h2 id="how-title">A byte-level edit, not a re-encode</h2>
+        </div>
+        <div class="evidence-grid">
+          <article><span class="evidence-number">01</span><h3>JPEG: APP11 segments</h3><p>A JPEG stores its C2PA manifest in APP11 marker segments holding a JUMBF box labelled "c2pa". The tool walks the marker structure, drops exactly those segments, and copies the compressed scan data — the part that becomes pixels — without changing a byte.</p></article>
+          <article><span class="evidence-number">02</span><h3>PNG: the caBX chunk</h3><p>PNG puts the same JUMBF manifest in a dedicated caBX chunk, and some writers add C2PA assertions to XMP text chunks. The tool removes caBX and any C2PA-bearing text chunk while leaving IHDR, PLTE, and the IDAT image data untouched.</p></article>
+          <article><span class="evidence-number">03</span><h3>Verification before download</h3><p>The cleaned bytes are parsed a second time to confirm no C2PA blocks remain, then decoded to confirm the image opens at the same dimensions. A file whose structure cannot be parsed safely is refused, not guessed at.</p></article>
+        </div>
+      </section>
+
+      <section class="meta-guide" aria-labelledby="why-title">
+        <div class="section-head">
+          <p class="eyebrow">Background</p>
+          <h2 id="why-title">What Content Credentials are — and when people remove them</h2>
+        </div>
+        <p>C2PA stands for the Coalition for Content Provenance and Authenticity, the industry group behind the Content Credentials standard. A manifest is a signed record embedded in the media file: it can identify the camera or AI model that created the image, list subsequent edits, and bind those claims to the pixels with a cryptographic hash. Software that understands the standard can show that history to anyone viewing the file — which is the point. Provenance helps newsrooms, platforms, and viewers judge where an image came from.</p>
+        <p>Manifests now arrive from many directions. AI image generators sign their output by default. Some cameras sign at capture. Editors append assertions on export. The record typically adds a few kilobytes to a few tens of kilobytes, so a file can grow after an edit that changed nothing on screen — one reason people come looking for what, exactly, was added to their file.</p>
+        <p><strong>Why remove it?</strong> The common cases are ordinary ones: publishing your own AI-generated artwork without the generator's provenance block, preparing assets for a system that rejects unfamiliar metadata, or simply deciding that the history of your own file is yours to keep. The tool exists for those cases. It is a metadata management tool for files you own; provenance records serve a real purpose in journalism and evidence, so leave them intact on images that are not yours to modify, and keep the signed original whenever a client or platform asks for Content Credentials.</p>
+        <p><strong>What removal does not do.</strong> Deleting the manifest changes nothing about the pixels, so it does not make an AI-generated image undetectable to tools that analyse image content — those never read the manifest in the first place. It also does not touch EXIF camera data; for that, the <a href="./image-metadata-viewer.html">metadata viewer</a> shows what your photos carry and produces a metadata-free JPEG copy. And because everything here runs locally, the inspection itself reveals nothing: the file, its manifest, and its filename never leave your device. Our <a href="./privacy.html">privacy policy</a> describes the site's data handling in full, and the <a href="./image-file-size-guide.html">file size guide</a> explains where container overhead like manifests shows up in total weight.</p>
+        <figure class="data-table"><table><caption>Where C2PA data sits, by format</caption><thead><tr><th>Format</th><th>Manifest location</th><th>Removed here</th><th>Left untouched</th></tr></thead><tbody><tr><td>JPEG</td><td>APP11 segments (JUMBF "c2pa" box)</td><td>Those APP11 segments</td><td>Scan data, EXIF, colour profile</td></tr><tr><td>PNG</td><td>caBX chunk; C2PA in XMP text chunks</td><td>caBX + C2PA text chunks</td><td>IHDR, PLTE, IDAT image data</td></tr><tr><td>WebP / AVIF</td><td>Format-specific embedding</td><td>Not handled — declined with a note</td><td>Everything</td></tr></tbody></table></figure>
+      </section>
+
+      <section class="meta-guide" aria-labelledby="faq-title">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">C2PA removal FAQ</h2>
+        </div>
+        <details><summary>What are C2PA Content Credentials?</summary><p>Content Credentials are a signed provenance record defined by the C2PA standard. The manifest is embedded in the image file and can state which camera or AI model created it and what edits followed. Viewers that support the standard can display that history.</p></details>
+        <details><summary>Will removing C2PA reduce my image quality?</summary><p>No. The manifest is stored in container blocks separate from the compressed image data. Removing those blocks copies the image data byte-for-byte, so the decoded pixels are identical and no re-encoding takes place.</p></details>
+        <details><summary>Is my image uploaded to a server?</summary><p>No. The file is parsed, edited, and verified entirely in your browser. Nothing about the image leaves your device.</p></details>
+        <details><summary>How is the cleaned file verified?</summary><p>After removal, the tool parses the output again to confirm no C2PA blocks remain, then decodes it and compares the dimensions with the original. Both results appear in the before/after table.</p></details>
+        <details><summary>What if no C2PA data is found?</summary><p>The report says so, and the download is your file unchanged. Screenshots and older files usually carry no manifest.</p></details>
+        <details><summary>Can I strip Content Credentials from any image?</summary><p>Use this on images you own — your own AI-generated work, your camera files, your assets. Provenance records matter in news and evidence contexts, so leave them in place on files that are not yours to modify.</p></details>
+      </section>
+</main>
+
+    <footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <p>FitMyPic builds browser-based image tools and publishes the tests behind its recommendations.</p>
+    </div>
+    <div class="footer-col">
+      <strong>Tools</strong>
+      <a href="./#tool">Image resizer &amp; compressor</a>
+      <a href="./compress-image.html">Compress an image</a>
+      <a href="./batch-compress.html">Batch compress &amp; resize</a>
+      <a href="./compress-image-to-50kb.html">Compress to 50KB</a>
+      <a href="./image-metadata-viewer.html">Image metadata viewer</a>
+      <a href="./remove-c2pa.html" aria-current="page">Remove C2PA Content Credentials</a>
+      <a href="./image-size-checker.html">Image size checker</a>
+      <a href="./remove-background-from-image.html">Remove a background</a>
+      <a href="./resize-image-to-1024x1024.html">Square 1024 x 1024</a>
+    </div>
+    <div class="footer-col">
+      <strong>Guides</strong>
+      <a href="./guides.html">All guides</a>
+      <a href="./jpeg-quality-benchmark.html">JPEG quality benchmark (measured)</a>
+      <a href="./resize-algorithms-guide.html">Resize algorithms compared</a>
+      <a href="./print-resolution-guide.html">Print size and resolution</a>
+      <a href="./image-upscaling-guide.html">What upscaling can do</a>
+    </div>
+    <div class="footer-col">
+      <strong>Reference</strong>
+      <a href="./social-media-image-sizes.html">Social media image sizes</a>
+      <a href="./passport-photo-specs.html">Passport photo specs</a>
+      <a href="./image-file-size-guide.html">Image file size guide</a>
+      <a href="./image-output-testing.html">Output testing method</a>
+    </div>
+    <div class="footer-col">
+      <strong>Site</strong>
+      <a href="./terms.html">Terms</a>
+      <a href="./about.html">About &amp; how we test</a>
+      <a href="./editorial-standards.html">Editorial standards</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./privacy.html">Privacy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 FitMyPic. All rights reserved.</span>
+    <span>All processing happens locally in your browser.</span>
+  </div>
+</footer>
+    <script type="module" src="./src/c2pa-tool.ts"></script>
+  </body>
+</html>

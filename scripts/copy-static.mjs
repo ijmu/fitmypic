@@ -9,6 +9,7 @@ const excluded = new Set([
   "index.html",
   "batch-compress.html",
   "image-metadata-viewer.html",
+  "remove-c2pa.html",
   "image-size-checker.html",
   "resize-image-to-1024x1024.html",
   // Internal docs and build tooling: producing these into dist/ publishes

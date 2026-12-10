@@ -18,6 +18,7 @@ export default defineConfig({
         imageResizer: resolve(__dirname, "image-resizer.html"),
         removeBackground: resolve(__dirname, "remove-background-from-image.html"),
         passport: resolve(__dirname, "resize-image-for-passport-photo.html"),
+        removeC2pa: resolve(__dirname, "remove-c2pa.html"),
       },
     },
   },

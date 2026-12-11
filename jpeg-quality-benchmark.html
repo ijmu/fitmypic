@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <title>JPEG quality settings compared: size, PSNR and SSIM measured | FitMyPic</title>
+    <title>JPEG Quality Compared: Size, PSNR and SSIM | FitMyPic</title>
     <meta name="description" content="We encoded five image types at ten quality settings and recorded file size, PSNR and SSIM. The curve flattens much earlier than most people assume, and text-heavy images never improve." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://www.fitmypic.com/jpeg-quality-benchmark.html" />
@@ -13,7 +13,7 @@
     <link rel="alternate" hreflang="x-default" href="https://www.fitmypic.com/jpeg-quality-benchmark.html" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="FitMyPic" />
-    <meta property="og:title" content="JPEG quality settings compared: size, PSNR and SSIM measured" />
+    <meta property="og:title" content="JPEG Quality Compared: Size, PSNR and SSIM" />
     <meta property="og:description" content="We encoded five image types at ten quality settings and recorded file size, PSNR and SSIM. The curve flattens much earlier than most people assume, and text-heavy images never improve." />
     <meta property="og:url" content="https://www.fitmypic.com/jpeg-quality-benchmark.html" />
     <meta property="og:image" content="https://www.fitmypic.com/og-image.png" />
@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="./identity-fit.css" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "JPEG quality settings compared: size, PSNR and SSIM measured", "description": "We encoded five image types at ten quality settings and recorded file size, PSNR and SSIM. The curve flattens much earlier than most people assume, and text-heavy images never improve.", "url": "https://www.fitmypic.com/jpeg-quality-benchmark.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "FitMyPic Editorial", "url": "https://www.fitmypic.com/editorial-standards.html"}, "publisher": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "isPartOf": {"@type": "WebSite", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "JPEG Quality Compared: Size, PSNR and SSIM", "description": "We encoded five image types at ten quality settings and recorded file size, PSNR and SSIM. The curve flattens much earlier than most people assume, and text-heavy images never improve.", "url": "https://www.fitmypic.com/jpeg-quality-benchmark.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "FitMyPic Editorial", "url": "https://www.fitmypic.com/editorial-standards.html"}, "publisher": {"@type": "Organization", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}, "isPartOf": {"@type": "WebSite", "name": "FitMyPic", "url": "https://www.fitmypic.com/"}}
     </script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fitmypic.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.fitmypic.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Benchmark", "item": "https://www.fitmypic.com/jpeg-quality-benchmark.html"}]}
@@ -42,7 +42,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Tools</a><a href="./guides.html">Guides</a><a href="./jpeg-quality-benchmark.html">JPEG benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -63,7 +63,7 @@
 <div class="keyfacts"><h2>At a glance</h2><ul><li>Five image types, ten JPEG quality settings, 50 encodes: every size, PSNR and SSIM value is published as CSV.</li><li>On a photographic image, going from quality 75 to quality 90 tripled the file (141.2 KB to 414.7 KB) and moved SSIM by <strong>0.005</strong>.</li><li>At quality 95 the photo's PSNR actually fell (38.0 dB versus 38.9 dB at quality 85) while the file grew to 952.8 KB.</li><li>Screenshots barely respond to quality at all: 170.9 KB at quality 40 versus 752.0 KB at quality 95, with SSIM moving 0.917 to 0.934 and PSNR flat at 26.7 dB.</li><li>Chroma subsampling at 4:2:0 cut file size by 29-32% with no measurable change on this corpus — with one important caveat about saturated colour.</li></ul></div>
 <h2 id="the-question-the-quality-slider-never-answers">The question the quality slider never answers</h2>
 <figure>
-<img src="./assets/chart-jpeg-quality.svg" width="760" height="330" alt="Chart of measured JPEG file size and SSIM across quality settings for photo and screenshot images" />
+<img src="./assets/chart-jpeg-quality.svg" width="760" height="330" alt="Chart of measured JPEG size and SSIM by quality: photo size triples from q75 to q90 for +0.005 SSIM; screenshot SSIM moves 0.917 to 0.934 overall" />
 <figcaption>The headline curves: photo size triples from q75 to q90 for +0.005 SSIM; screenshot SSIM moves 0.917→0.934 across the whole range.</figcaption>
 </figure>
 <p>Every image tool has a JPEG quality slider, usually pre-set to 80 or 85, usually with no explanation. The understandable assumption is that the number is a fidelity dial: higher must be better, and if you care about your images you should move it up.</p>
@@ -417,7 +417,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <p>FitMyPic builds browser-based image tools and publishes the tests behind its recommendations.</p>
     </div>
     <div class="footer-col">

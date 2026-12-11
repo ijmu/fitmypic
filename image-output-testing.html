@@ -44,7 +44,7 @@
 </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Tools</a><a href="./guides.html">Guides</a><a href="./jpeg-quality-benchmark.html">JPEG benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -93,7 +93,7 @@
         <h2>Corpus and reproduction</h2>
         <p>Quality and size claims across FitMyPic trace to a fixed six-image corpus — photo, screenshot, logo, flat art, product cutout, gradient — measured on 22 October 2026 with Pillow 11.0.0. Three studies are published as CSV alongside the guides: format sizes (each image as PNG, JPG q85, WebP q80), JPEG quality sweeps (q55–q95 with PSNR and SSIM per image, plus a chroma-subsampling comparison at q85), and downscale methods (2000→500 px with nearest, bilinear, bicubic, and Lanczos scored by SSIM). Anchor values used in tool defaults come from these rows: the photo's q75/q85/q95 sizes of 141.2/270.2/952.8 KB set the default quality band, and the subsampling result — 270.2 KB at 4:4:4 versus 183.5 KB at 4:2:0 with identical PSNR 38.85 — is why browser-default subsampling is left on.</p>
         <figure>
-          <img src="./assets/chart-subsampling.svg" width="760" height="240" alt="Chart comparing JPEG sizes with and without chroma subsampling at quality 85" />
+          <img src="./assets/chart-subsampling.svg" width="760" height="240" alt="Chart of JPEG sizes with and without chroma subsampling at quality 85: a third fewer bytes on the photo at identical PSNR, near-zero effect on the screenshot" />
           <figcaption>Chroma subsampling at q85: a third fewer bytes on the photo at identical PSNR; near-zero effect on the screenshot, whose cost is luminance detail.</figcaption>
         </figure>
         <p>To reproduce a row: take the corpus image named in the CSV, encode with the stated settings, and compare bytes and scores. Browser encoders differ slightly from Pillow's libjpeg-turbo path, so tool output may differ by a few percent from a CSV row at the same nominal quality — the guides say so where it matters, and the tools always report their own measured bytes rather than quoting the corpus. Corpus or script changes bump the review date on every affected guide.</p>
@@ -114,7 +114,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <p>FitMyPic builds browser-based image tools and publishes the tests behind its recommendations.</p>
     </div>
     <div class="footer-col">

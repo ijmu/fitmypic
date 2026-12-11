@@ -57,7 +57,7 @@
   </head>
   <body data-ct-mode="compress">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Tools</a><a href="./guides.html">Guides</a><a href="./jpeg-quality-benchmark.html">JPEG benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -130,7 +130,7 @@
 <p>Crop before you resize when the aspect ratio has to change. Cropping first means every pixel you keep is a pixel you want; resizing first and cropping afterwards throws away work and can soften the crop edge.</p>
 <h2 id="then-set-quality-in-the-band-where-it-still-matters">Then set quality — in the band where it still matters</h2>
 <figure>
-<img src="./assets/chart-jpeg-quality.svg" width="760" height="330" loading="lazy" decoding="async" alt="Chart of measured JPEG size and similarity across quality settings for a photo and a screenshot" />
+<img src="./assets/chart-jpeg-quality.svg" width="760" height="330" loading="lazy" decoding="async" alt="Chart of measured JPEG size and SSIM by quality for a photo and a screenshot: photo bytes explode past q90 while SSIM flatlines" />
 <figcaption>Measured on the benchmark corpus: photo bytes explode past q90 while SSIM flatlines; the screenshot's quality barely responds at any setting.</figcaption>
 </figure>
 <p>The quality slider controls how much detail the encoder is allowed to discard. Its relationship to file size is steeply non-linear, and it saturates earlier than most people assume. On a 1600 x 1200 photo-like test image, moving from quality 75 to 90 multiplied the file by 2.94 while the structural similarity score moved from 0.888 to 0.893.</p>
@@ -193,7 +193,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <p>FitMyPic builds browser-based image tools and publishes the tests behind its recommendations.</p>
     </div>
     <div class="footer-col">

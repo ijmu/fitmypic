@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
     <link rel="manifest" href="/site.webmanifest" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
-    <title>Free Image Resizer, Compressor &amp; Background Remover Online — No Upload | FitMyPic</title>
+    <title>Image Resizer, Compressor and BG Remover, Free | FitMyPic</title>
     <meta
       name="description"
       content="Remove solid or near-solid backgrounds and resize or compress JPG, PNG, and WebP files free online. Everything runs locally in your browser — no upload, no account, no watermarks."
@@ -60,7 +60,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Tools</a><a href="./batch-compress.html">Batch</a><a href="./guides.html">Guides</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -294,7 +294,7 @@
           <div class="section-head compact-head"><p class="eyebrow">Measured, not promised</p><h2 id="measured-title">What the numbers on this page mean</h2></div>
           <p>FitMyPic's tools report the size of the file they actually produced, measured from the encoded bytes — never an estimate from the quality slider. That distinction matters because quality settings do not map to sizes the way intuition suggests. In our benchmark corpus (six images, measured October 2026), a 1920×1000 photo encoded as JPG cost 141.2 KB at quality 75, 270.2 KB at quality 85, and 952.8 KB at quality 95, while structural similarity moved from 0.888 to 0.892 and then stopped improving. The last ten quality points tripled the file for a change no viewer can see. It is why the tools default to the low eighties and why the target-size search — which binary-searches quality until the measured output fits your limit — finds smaller files than manual slider guessing.</p>
           <figure>
-            <img src="./assets/chart-jpeg-quality.svg" width="760" height="330" loading="lazy" decoding="async" alt="Chart of measured JPEG file size and similarity across quality settings for a photo and a screenshot" />
+            <img src="./assets/chart-jpeg-quality.svg" width="760" height="330" loading="lazy" decoding="async" alt="Chart of measured JPEG size and similarity by quality for a photo and a screenshot: photo size explodes past q90, screenshot quality barely moves" />
             <figcaption>Measured: photo size explodes past q90 while similarity flatlines; screenshot quality barely moves at any setting, which is why screenshots belong in PNG.</figcaption>
           </figure>
           <p>Resizing follows the same evidence-first rule. Reducing an image is not one operation: our downscale study measured SSIM 0.645 for nearest-neighbour against 0.978 for bicubic on a 2000→500 px reduction, so the tools downscale progressively with high-quality smoothing instead of in a single crude step. Background removal is deliberately narrower in scope: it keys out solid and near-solid colours with edge-connected flood fill, tolerance, and feathering — the right tool for product shots and logos on flat backdrops, and honestly not a substitute for AI matting on hair or busy scenes. For format conversion and transparency work beyond that, our sister site <a href="https://www.pngtoolbox.com/">PNGToolbox</a> covers WebP/PNG conversion in depth; FitMyPic stays focused on dimensions and bytes. Every claim in the guides links back to the published benchmark data, and the <a href="./image-output-testing.html">testing method page</a> documents how output is verified before release. When a form enforces a hard kilobyte cap instead of a quality preference, the <a href="./compress-image-to-50kb.html">50KB target guide</a> and the <a href="./compress-image-to-100kb.html">100KB target guide</a> show what each budget buys per image type, and the <a href="./batch-compress.html">batch compressor</a> applies the same measured settings to a whole queue at once.</p>
@@ -354,7 +354,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <p>FitMyPic builds browser-based image tools and publishes the tests behind its recommendations.</p>
     </div>
     <div class="footer-col">

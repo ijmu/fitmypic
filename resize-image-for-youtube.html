@@ -7,7 +7,7 @@
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <meta name="theme-color" content="#f6f5f2" />
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-    <title>YouTube Thumbnail Resizer Online — Free, No Upload | FitMyPic</title>
+    <title>YouTube Thumbnail Resizer Online, Free Tool | FitMyPic</title>
     <meta name="description" content="Resize an image to the 1280 x 720 YouTube thumbnail size. Crop or fit the image, inspect a preview-only safe-area guide, and download the measured result." />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
@@ -45,7 +45,7 @@
   </head>
   <body data-tool-width="1280" data-tool-height="720" data-tool-label="1280 x 720" data-safe-area="true">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Tools</a><a href="./guides.html">Guides</a><a href="./jpeg-quality-benchmark.html">JPEG benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -107,7 +107,7 @@
             </div>
             <div id="taskPreviewStage" class="task-preview-stage">
               <canvas id="taskResult" width="1280" height="720" aria-label="1280 by 720 thumbnail result preview"></canvas>
-              <img id="taskOriginal" alt="" hidden />
+              <img id="taskOriginal" alt="Preview of your selected image before YouTube thumbnail resizing" hidden />
               <div id="taskEmpty" class="task-empty">Your 16:9 preview appears here. The guide helps keep text and faces away from crowded edges.</div>
               <div class="safe-area" aria-hidden="true"></div>
             </div>
@@ -137,7 +137,7 @@
             <h2>The 2 MB ceiling, and how to stay under it</h2>
             <p>YouTube accepts custom thumbnails up to 2 MB, and at 1280×720 that ceiling is rarely the binding constraint — but a PNG export of a photographic thumbnail can reach it. In our benchmark corpus, a 1920×1000 photo measured 1,106.8 KB as PNG, 270.2 KB as JPG q85, and 54.5 KB as WebP q80; scaled to 921,600 pixels (1280×720), a photographic thumbnail as PNG lands near 550 KB, comfortably legal yet five times the JPG. The practical rule: export JPG unless the artwork has hard-edged text or flat vector shapes, where PNG's exact edges beat JPEG's ringing around letters. If a JPG export still exceeds 2 MB — busy photo, high quality — set a target size in the tool; the encoder searches quality downward and reports the measured bytes, and our measurements say the visible cost is small: the benchmark photo at q75 (141.2 KB) scored SSIM 0.888 against q85's 0.892.</p>
             <figure>
-              <img src="./assets/diagram-resize-methods.svg" width="760" height="240" alt="Diagram comparing nearest-neighbour, bilinear, bicubic, and Lanczos downscaling quality" />
+              <img src="./assets/diagram-resize-methods.svg" width="760" height="240" alt="Diagram comparing downscaling methods at thumbnail size: measured SSIM from 0.645 (nearest) to 0.978 (bicubic); this tool uses high-quality smoothing" />
               <figcaption>Downscaling method matters at thumbnail size: measured SSIM from 0.645 (nearest) to 0.978 (bicubic). This tool uses high-quality smoothing.</figcaption>
             </figure>
             <p>Downscaling quality decides whether small text survives. When a 4000 px-wide design is reduced to 1280, each output pixel averages roughly three source pixels; crude sampling aliases letterforms into mush, while area-averaging (bicubic/Lanczos class) keeps strokes intact. Our study C measured exactly this: reducing 2000 px to 500 px scored SSIM 0.645 with nearest-neighbour, 0.969 bilinear, 0.978 bicubic, 0.974 Lanczos. The gap between nearest and everything else is the difference between readable and not — which is why this tool downscales progressively with high-quality smoothing rather than in one crude step, and why exporting your design at exactly 1280×720 from the editor, when you can, beats any resizer.</p>
@@ -186,7 +186,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <p>FitMyPic builds browser-based image tools and publishes the tests behind its recommendations.</p>
     </div>
     <div class="footer-col">

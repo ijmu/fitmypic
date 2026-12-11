@@ -86,7 +86,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Tools</a><a href="./batch-compress.html" aria-current="page">Batch compress</a><a href="./guides.html">Guides</a><a href="./jpeg-quality-benchmark.html">JPEG benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -155,7 +155,7 @@
         <h2 id="batch-how">How the batch runs</h2>
         <p>Files are decoded, resized, and re-encoded strictly one at a time, and the same device-memory pixel limits as the single-image tool apply. Intermediate canvases are released after each file. Because output is re-encoded from pixels, exported files never contain EXIF metadata. ZIP archives are stored without extra compression — JPG, PNG, and WebP are already compressed.</p>
         <figure>
-          <img src="./assets/diagram-batch-memory.svg" width="760" height="190" loading="lazy" decoding="async" alt="Diagram showing batch processing decoding, encoding, and releasing one image at a time instead of holding all decoded images in memory" />
+          <img src="./assets/diagram-batch-memory.svg" width="760" height="190" loading="lazy" decoding="async" alt="Diagram of batch processing decoding, encoding, and releasing one image at a time: peak memory stays at one decoded image whatever the queue length" />
           <figcaption>Sequential processing keeps peak memory at one decoded image, whatever the queue length.</figcaption>
         </figure>
       </section>
@@ -182,7 +182,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <p>FitMyPic builds browser-based image tools and publishes the tests behind its recommendations.</p>
     </div>
     <div class="footer-col">

@@ -7,7 +7,7 @@
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <meta name="theme-color" content="#f6f5f2" />
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-    <title>Resize Image to 1024×1024 Online — Free, No Upload | FitMyPic</title>
+    <title>Resize Image to 1024x1024 Online, Free Tool | FitMyPic</title>
     <meta name="description" content="Resize an image to exactly 1024 x 1024 pixels online. Choose crop-to-fill or fit-with-padding, compare the measured result, and download JPG, PNG, or WebP." />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
@@ -45,7 +45,7 @@
   </head>
   <body data-tool-width="1024" data-tool-height="1024" data-tool-label="1024 x 1024">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Tools</a><a href="./guides.html">Guides</a><a href="./jpeg-quality-benchmark.html">JPEG benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -107,7 +107,7 @@
             </div>
             <div id="taskPreviewStage" class="task-preview-stage">
               <canvas id="taskResult" width="1024" height="1024" aria-label="1024 by 1024 result preview"></canvas>
-              <img id="taskOriginal" alt="" hidden />
+              <img id="taskOriginal" alt="Preview of your selected image before 1024x1024 resizing" hidden />
               <div id="taskEmpty" class="task-empty">Your square preview appears here. Try the sample to inspect the complete workflow.</div>
             </div>
             <div class="task-metrics">
@@ -136,7 +136,7 @@
             <h2>Where 1024 × 1024 is actually required</h2>
             <p>The square megapixel is a working size, not a display size. Profile and avatar systems store a 1024×1024 master and derive every smaller rendering from it, so uploading exactly 1024×1024 avoids a second, uncontrolled resampling by the platform. AI image tools standardised on 1024×1024 as their native canvas — generated images arrive at that size, and feeding them back as references or inpainting bases works best unresized. Marketplace listing previews, app-icon pipelines, and dataset preparation all use the same square. In each case the destination will show the image far smaller — an avatar at 96 px, a listing thumbnail at 300 px — which is why downscaling quality, not raw sharpness, decides how the result looks.</p>
             <figure>
-              <img src="./assets/diagram-resize-methods.svg" width="760" height="240" alt="Diagram comparing downscaling methods and their measured similarity scores" />
+              <img src="./assets/diagram-resize-methods.svg" width="760" height="240" alt="Diagram comparing downscaling methods on a 2000 to 500 px reduction: nearest SSIM 0.645, bilinear 0.969, bicubic 0.978, Lanczos 0.974" />
               <figcaption>Measured on a 2000→500 px reduction: nearest-neighbour SSIM 0.645, bilinear 0.969, bicubic 0.978, Lanczos 0.974. Progressive high-quality smoothing is what this tool applies.</figcaption>
             </figure>
             <p>Padding colour deserves one decision of its own. "Fit entire image" adds canvas where the source is not square, and the colour shows wherever the destination does not crop: white suits documents and product shots on light backgrounds, black suits dark UI avatars, and a sampled background colour suits anything in between. JPG output always has an opaque background, so the canvas colour is also the colour transparent source pixels are flattened onto — check logos and cutouts against the destination's background before downloading. For file size, a photographic 1024×1024 JPG at q85 lands near 150 KB by our corpus ratios (the 1920×1000 benchmark photo measured 270.2 KB at q85, 0.14 bytes per pixel); if a form caps uploads below that, the target-size field searches quality for you, and dropping to q75 cost only 0.004 SSIM in our measurements (0.888 vs 0.892).</p>
@@ -190,7 +190,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>FitMyPic</span></a>
+      <a class="brand" href="./" aria-label="FitMyPic home"><img class="brand-icon" src="./site-icon.svg" alt="FitMyPic logo" /><span>FitMyPic</span></a>
       <p>FitMyPic builds browser-based image tools and publishes the tests behind its recommendations.</p>
     </div>
     <div class="footer-col">
